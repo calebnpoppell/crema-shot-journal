@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>Crema — Shot Journal</title>
+<style>
+:root{color-scheme:light;--ink:#292522;--muted:#716962;--glass:rgba(255,255,255,.48);--edge:rgba(255,255,255,.83);--line:rgba(92,69,55,.14);--accent:#82482d;--accentInk:#fff8ef;--shadow:0 12px 35px rgba(87,57,42,.09);--bg:#f3e9dc;--field:rgba(255,255,255,.5)}
+[data-theme=dark]{color-scheme:dark;--ink:#f4e8dc;--muted:#bfb0a2;--glass:rgba(48,39,36,.59);--edge:rgba(255,234,210,.17);--line:rgba(255,235,212,.13);--accent:#e3a679;--accentInk:#2a1a13;--shadow:0 12px 35px #0003;--bg:#201b1c;--field:rgba(22,18,17,.38)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);isolation:isolate}body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 8% 8%,#e9bda9a8,transparent 38%),radial-gradient(ellipse at 80% 15%,#d1b9e890,transparent 38%),radial-gradient(ellipse at 85% 78%,#e8bb8b9c,transparent 43%),radial-gradient(ellipse at 12% 88%,#b9d5c99c,transparent 39%);filter:blur(22px)}[data-theme=dark] body:before{background:radial-gradient(ellipse at 8% 8%,#6b382b9c,transparent 38%),radial-gradient(ellipse at 80% 15%,#4935689c,transparent 38%),radial-gradient(ellipse at 85% 78%,#663d259c,transparent 43%),radial-gradient(ellipse at 12% 88%,#284d469c,transparent 39%)}
+button,input,select,textarea{font:inherit;color:inherit}button,select,input[type=range]{cursor:pointer}button{border:1px solid var(--line);background:var(--field);border-radius:12px;padding:10px 15px;font-weight:650}button:hover{filter:brightness(.96)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:var(--accentInk);border-color:transparent;box-shadow:0 5px 14px #71452c26}
+main{max-width:1440px;margin:auto;padding:26px 32px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:15px;background:var(--accent);color:var(--accentInk);display:grid;place-items:center}.brand b{font:600 31px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-1.7px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:750;text-transform:uppercase;color:var(--muted)}.topright{display:flex;gap:10px;align-items:center}.session{font-size:12px;color:var(--muted)}.theme{padding:9px 13px}.settings-btn{padding:9px 13px}
+h1,h2,h3,p{margin:0}h1{font:500 clamp(32px,4vw,52px)/1.06 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-2px;margin:5px 0 7px}h2{font:500 25px/1.15 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.7px}.intro{color:var(--muted);margin-bottom:23px}.glass{border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:var(--shadow);border-radius:22px}
+.stage{display:grid;grid-template-columns:minmax(185px,1fr) minmax(330px,2.3fr) minmax(185px,1fr);gap:17px;align-items:stretch}.stack{display:flex;flex-direction:column;gap:11px}.card{padding:15px 16px;flex:1;position:relative;transition:transform .18s,border-color .18s}.card.active{border-color:var(--accent);transform:translateY(-2px)}.label{display:flex;gap:9px;align-items:center;font-weight:700;margin-bottom:11px}.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:12px;background:var(--accent);color:var(--accentInk);flex:none;font-weight:750}.unit{margin-left:auto;color:var(--muted);font-size:12px;font-weight:500}.field{width:100%;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}.sub{font-size:11px;color:var(--muted);display:block;margin:7px 0 4px}.bigfield{font-size:22px;font-weight:650}.dialrow{display:flex;align-items:center;gap:10px}.dial{width:52px;height:52px;border-radius:50%;background:repeating-conic-gradient(#8b7869 0 2deg,transparent 2deg 15deg),radial-gradient(circle,#a89683 0 50%,#675a50 52% 68%,transparent 70%);position:relative;flex:none}.dial:after{content:"";position:absolute;left:24px;top:7px;width:4px;height:13px;background:var(--accentInk);border-radius:5px;transform-origin:2px 19px;transform:rotate(var(--angle,0deg))}.dialrow input{width:100%;min-width:0;accent-color:var(--accent)}.grindvalue{font-size:22px;font-weight:700}.rangeends{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.machine{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;padding:15px 8px 18px;overflow:hidden;background:radial-gradient(ellipse at 50% 74%,#a67a5529,transparent 60%),var(--glass)}.machine .eyebrow{align-self:flex-start;margin-left:15px}.art{width:100%;max-width:560px;position:relative;line-height:0}.art svg{width:100%;height:auto;overflow:visible}.badge{fill:#844b30;stroke:#fff3e4;stroke-width:2}.badgetext{fill:#fff6ea;font:700 13px system-ui;text-anchor:middle;dominant-baseline:central}.badgeGroup.lit .badge{fill:#d77638;stroke:#fff;stroke-width:4}.brew{min-width:170px;font-size:15px;margin-top:3px}.status{font-size:11px;color:var(--muted);margin-top:8px;text-align:center}.gauge{width:100%;height:73px;display:block;margin-top:-5px}.pressure-range{width:100%;accent-color:var(--accent);margin:0}.pressure-label{font-size:12px;color:var(--muted);text-align:center;font-weight:650}.arrowlayer{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;overflow:visible;z-index:5}.stagewrap{position:relative}
+.result{margin-top:17px;padding:19px 22px;display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:center}.ratio{display:flex;align-items:center;gap:14px}.ratio strong{font:500 37px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-1px}.pill{border:1px solid var(--line);border-radius:30px;padding:4px 10px;font-size:11px;font-weight:700;background:var(--field);display:inline-block}.aim{color:var(--muted);font-size:13px;margin-top:6px}.recommend{border-left:1px solid var(--line);padding-left:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.recommend p{font-size:13px;color:var(--muted);margin-top:4px}.recommend button{white-space:nowrap}[hidden]{display:none!important}
+.feedback{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:13px;margin-top:17px}.feedback .glass{padding:17px}.feedback h3{font:500 20px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;margin-bottom:10px}.choices,.stars{display:flex;gap:5px;flex-wrap:wrap}.choices button,.stars button{padding:7px 10px;font-size:13px}.choices button.selected,.stars button.selected{background:var(--accent);color:var(--accentInk);border-color:transparent}.stars button{font-size:21px;padding:4px 9px}.feedback textarea{resize:vertical;min-height:61px}.actions{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:15px 0 22px}.message{font-size:13px;color:var(--muted)}.history{padding:20px 22px}.historyhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.empty{color:var(--muted);font-size:14px;padding:13px 0}.historyrow{display:grid;grid-template-columns:1.5fr repeat(3,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:12px 0;font-size:13px}.historyrow small{display:block;color:var(--muted)}.historyrow button{font-size:12px;padding:6px 9px}.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
+@media(max-width:850px){main{padding:18px 15px 30px}.stage{grid-template-columns:1fr 1fr;gap:10px}.machine{grid-column:1/-1;grid-row:1}.art{max-width:410px}.stack{gap:8px}.card{padding:12px}.feedback{grid-template-columns:1fr 1fr}.feedback .notes{grid-column:1/-1}.result{grid-template-columns:1fr}.recommend{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}.arrowlayer{display:none}}@media(max-width:480px){.session{display:none}.label{font-size:13px;gap:5px}.card{padding:10px}.feedback{grid-template-columns:1fr}.feedback .notes{grid-column:auto}.historyrow{grid-template-columns:1fr 1fr}.recommend{flex-wrap:wrap}.stars button{padding:4px 7px}}
+[data-theme=dark]{--glass:rgba(91,68,58,.72);--edge:rgba(255,226,200,.23);--field:rgba(35,25,22,.38)}
+.hopperbeans{opacity:0}
+.loaded .hopperbeans{opacity:1}
+.pour,.cupfill{opacity:0}
+.pulling .pour{opacity:0}
+.pulling .cupfill{opacity:0}
+.settled .cupfill{opacity:0}
+@keyframes flow{from{stroke-dashoffset:12}to{stroke-dashoffset:0}}
+@keyframes fillcup{0%{transform:scaleY(.03)}100%{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.pulling .pour,.pulling .cupfill{opacity:0}.pulling .cupfill{opacity:0}}
+
+/* Settings and adjustable liquid-glass treatment */
+:root{--glass-alpha:.48;--glass-blur:22px;--glass-shine:.83;--glass-shadow-alpha:.09;--machine-a:#777b7d;--machine-b:#c5c7c6;--machine-c:#f0f0ed;--machine-d:#a8aaa9;--machine-e:#777b7d}
+[data-theme=dark]{--glass-alpha:.72;--glass-blur:22px;--glass-shine:.23;--glass-shadow-alpha:.2}
+.glass{background:rgba(255,255,255,var(--glass-alpha));backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border-color:rgba(255,255,255,var(--glass-shine));box-shadow:0 12px 35px rgba(87,57,42,var(--glass-shadow-alpha))}
+[data-theme=dark] .glass{background:rgba(91,68,58,var(--glass-alpha));border-color:rgba(255,226,200,var(--glass-shine));box-shadow:0 12px 35px #0003}
+[data-glass="0"] .glass{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:var(--line)}
+[data-glass="0"] .glass:not(.machine){background:var(--field)}
+[data-glass="100"] .glass{box-shadow:0 18px 48px rgba(87,57,42,.18),inset 0 1px 0 rgba(255,255,255,.8)}
+[data-glass="100"] .glass:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.28),transparent 42%,rgba(255,255,255,.05));}
+.machine .art{isolation:isolate}
+.settings-panel{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(30,23,20,.38);backdrop-filter:blur(8px)}
+.settings-panel.open{display:flex}.settings-sheet{width:min(620px,100%);max-height:min(90vh,850px);overflow:auto;padding:24px;border-radius:26px;position:relative}
+.settings-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.settings-head p{font-size:13px;color:var(--muted);margin-top:5px}.setting-row{padding:17px 0;border-top:1px solid var(--line)}.setting-title{font-weight:700;margin-bottom:5px}.setting-help{font-size:12px;color:var(--muted);margin-bottom:12px}.swatches{display:flex;gap:10px;flex-wrap:wrap}.swatch{display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;border:1px solid transparent;padding:7px 8px;font-size:11px}.swatch[aria-pressed=true]{border-color:var(--accent);background:var(--field)}.swatch-dot{width:32px;height:32px;border-radius:50%;border:1px solid #8a786c66;box-shadow:inset 0 1px 3px #0002}.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:15px}.switch{width:50px;height:29px;border-radius:20px;background:#9a928b;padding:3px;position:relative;border:0;flex:none}.switch:after{content:"";display:block;width:23px;height:23px;border-radius:50%;background:white;transition:transform .18s;box-shadow:0 1px 4px #0003}.switch[aria-checked=true]{background:var(--accent)}.switch[aria-checked=true]:after{transform:translateX(21px)}.glass-control{width:100%;accent-color:var(--accent);margin:7px 0}.glass-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.preview-tile{padding:17px;border:1px solid rgba(255,255,255,.8);border-radius:18px;background:rgba(255,255,255,.48);box-shadow:0 12px 35px rgba(87,57,42,.09);min-height:95px;position:relative;overflow:hidden}.preview-tile strong{display:block;font:500 21px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;margin-bottom:5px}.preview-tile span{font-size:12px;color:#716962}.preview-label{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:12px 0 7px}.settings-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.appearance-control{display:flex;align-items:center;gap:12px}.theme-pill{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:4px;border-radius:999px;background:var(--field);border:1px solid var(--line);width:190px}.theme-pill button{position:relative;z-index:1;border:0;background:transparent;border-radius:999px;padding:8px 14px;font-size:13px}.theme-pill button[aria-pressed=true]{color:var(--accentInk)}.theme-pill .glider{position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:999px;background:var(--accent);transition:transform .25s cubic-bezier(.2,.8,.2,1)}.theme-pill[data-theme=dark] .glider{transform:translateX(100%)}.glass-open{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:14px 15px;border-radius:15px}.glass-open strong{display:block}.glass-open small{display:block;color:var(--muted);font-weight:400;margin-top:3px}.glass-open .chevron{font-size:20px;color:var(--muted)}.glass-dialog{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:18px;background:#17110f88;backdrop-filter:blur(10px)}.glass-dialog.open{display:flex}.glass-sheet{width:min(510px,100%);padding:24px;border-radius:26px;position:relative}.glass-sheet h2{margin:5px 0 7px}.glass-sheet .glass-control{margin:20px 0 8px;appearance:none;-webkit-appearance:none;height:10px;border-radius:99px;outline:none;background:linear-gradient(90deg,#d8d3cd 0%,#c9b9a8 25%,rgba(255,255,255,.62) 50%,#e8d4bd 75%,#fff 100%);border:1px solid rgba(120,95,76,.18)}.glass-sheet .glass-control::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:25px;height:25px;border-radius:50%;background:linear-gradient(145deg,#fff,#e6d9ca);border:1px solid rgba(100,75,60,.25);box-shadow:0 2px 7px #39261935}.glass-sheet .glass-control::-moz-range-thumb{width:23px;height:23px;border-radius:50%;background:linear-gradient(145deg,#fff,#e6d9ca);border:1px solid rgba(100,75,60,.25);box-shadow:0 2px 7px #39261935}.glass-sheet .preview-tile{transition:background .12s,border-color .12s,box-shadow .12s,backdrop-filter .12s}.hold-confirm{position:relative;overflow:hidden;width:100%;margin-top:20px;padding:14px 16px;background:var(--accent);color:var(--accentInk);border:0;border-radius:14px;touch-action:none;user-select:none}.hold-confirm .hold-fill{position:absolute;inset:0 auto 0 0;width:0;background:rgba(255,255,255,.28);pointer-events:none}.hold-confirm span{position:relative;z-index:1}.hold-confirm.confirming{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}.account-placeholder{padding:13px;border-radius:13px;background:var(--field);font-size:12px;color:var(--muted)}
+@media(max-width:480px){.settings-sheet{padding:19px}.swatches{gap:3px}.swatch{padding:6px}}
+
+/* Crema adaptive shot workflow */
+.workflow-tabs{display:flex;gap:5px;padding:5px;margin:13px 0 18px;border:1px solid var(--line);background:var(--field);border-radius:999px;max-width:540px}
+.workflow-tabs[hidden],.workflow-panel[hidden],.history-view[hidden],.station-view[hidden]{display:none!important}
+.workflow-tabs button{flex:1;border:0;background:transparent;border-radius:999px;padding:11px 8px;color:var(--muted);font-weight:650}
+.workflow-tabs button[aria-pressed=true]{background:var(--accent);color:var(--accentInk);box-shadow:0 2px 8px #0002}
+.workflow-panel{max-width:800px;margin:15px auto}.workflow-panel h2{font:500 24px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;margin-bottom:12px}.workflow-panel .stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.workflow-panel .card{min-height:125px}.workflow-panel .num{display:none}.workflow-panel .label{margin-bottom:9px}
+.stage{display:block}.stage>.stack{display:none}.machine{max-width:800px;margin:0 auto;min-height:320px;padding:10px 15px 17px}.art{max-width:450px}.art .badgeGroup{display:none}.arrowlayer{display:none!important}
+#brewingTimer{font-size:clamp(46px,9vw,76px);font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-3px;text-align:center;margin:6px 0 12px}#brewingTimer[hidden]{display:none}
+#brew{margin-top:10px}.workflow-panel .gauge{max-width:220px}.workflow-panel .feedback{margin-top:12px}.workflow-panel .actions{margin-bottom:10px}.workflow-panel .result{margin-top:12px}
+#afterInputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#afterInputs>.card{min-height:155px}
+#pressure{display:none}#pressurelabel{display:none}.pressure-entry{margin-top:10px}.pressure-entry label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.history-nav{display:flex;justify-content:flex-end;gap:10px}.history-view{margin-top:16px}.history-view .history{margin-top:10px}.history-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.snapshot{padding:18px;text-align:left;width:100%;border-radius:19px;background:var(--glass);border:1px solid var(--line);color:var(--ink);box-shadow:0 8px 24px #65452a10}.snapshot:hover{border-color:var(--accent);transform:translateY(-1px)}.snapshot-title{font:500 22px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;margin:7px 0}.snapshot-meta{font-size:11px;color:var(--muted)}.snapshot-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--field);padding:13px 8px;border-radius:13px;margin:14px 0}.snapshot-metrics>div{text-align:center}.snapshot-metrics small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.snapshot-metrics strong{font-size:17px}.snapshot-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.passport{max-width:760px;margin:18px auto;padding:25px}.passport h2{font:500 30px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;margin:5px 0}.passport-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.passport-stat{background:var(--field);padding:13px;border-radius:13px}.passport-stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.passport-stat strong{font-size:19px}.passport-notes,.passport-advice{padding:17px;background:var(--field);border-radius:14px;margin-top:15px;line-height:1.6}.passport-advice h3{font:500 21px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;margin-bottom:6px}.passport .back-link{margin-bottom:10px}
+@media(max-width:650px){.workflow-panel .stack{grid-template-columns:1fr}.workflow-panel .card{min-height:auto}.machine{min-height:250px}#afterInputs{grid-template-columns:1fr}.passport-grid{grid-template-columns:repeat(2,1fr)}.history-nav{justify-content:stretch}.history-nav button{flex:1}}
+
+/* v5: editorial Crema identity, navigation, and analog pressure input */
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.015em}
+h1,h2,h3,.workflow-panel h2,.snapshot-title,.preview-tile strong{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:500;letter-spacing:-.045em}
+main{max-width:1220px;margin:0 24px 0 244px;padding:29px 28px 45px}
+.brand{gap:15px}.brand b{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-style:italic;font-size:38px;letter-spacing:-2.5px;font-weight:600}.brand-dot,.side-brand span{color:var(--accent)}.brand-sub{font-size:10px;letter-spacing:2px;font-weight:750;color:var(--muted)}
+.side-nav{position:fixed;top:22px;left:22px;bottom:22px;width:208px;z-index:15;padding:22px 12px;display:flex;flex-direction:column;border-radius:25px}
+.side-brand{font:italic 600 34px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-2px;margin:8px 12px 35px}.side-links{display:flex;flex-direction:column;gap:10px}.side-pill{width:100%;border-radius:999px;text-align:left;padding:13px 17px;display:flex;gap:13px;align-items:center;background:transparent;border:1px solid transparent;transition:transform .22s cubic-bezier(.2,.85,.3,1.35),background .2s,box-shadow .2s;will-change:transform}.side-pill span{font-size:19px}.side-pill.active{background:var(--accent);color:var(--accentInk);box-shadow:0 5px 15px #55311f25}.side-pill:not(.active):hover{background:var(--field)}.side-caption{margin:auto 12px 4px;font-size:11px;color:var(--muted)}
+.art{max-width:540px}.machine{min-height:285px}.machine .eyebrow{display:none}
+[data-machine="beige"] .art svg #steel,[data-machine="black"] .art svg #steel{opacity:.98}
+.pressure-dial{max-width:340px!important;height:150px!important;margin:4px auto!important;display:block;cursor:grab;touch-action:none;overflow:visible}.pressure-dial:active{cursor:grabbing}.pressure-dial:focus-visible{outline:2px solid var(--accent);border-radius:12px}.pressure-entry{margin:0}.gauge-help{font-size:12px;color:var(--muted);text-align:center;max-width:280px;margin:10px auto}.pressure-label{display:block!important}.pressure-range{display:none!important}
+#afterInputs>.card:first-child{grid-column:1/-1}.workflow-panel .gauge{max-width:none}.workflow-panel .card{min-height:0}.history-nav{display:none}
+@media(max-width:900px){main{margin-left:204px;margin-right:0;padding:20px 16px}.side-nav{width:176px;left:12px;top:12px;bottom:12px}.side-pill{padding:12px}}
+@media(max-width:650px){.side-nav{position:sticky;top:0;left:0;bottom:auto;width:auto;margin:8px 10px 0;padding:9px 12px;flex-direction:row;align-items:center;justify-content:space-between;border-radius:18px}.side-brand{font-size:25px;margin:0 8px 0 0}.side-links{flex-direction:row;gap:3px}.side-pill{width:auto;padding:9px 11px;font-size:12px;gap:5px}.side-pill span{font-size:14px}.side-caption{display:none}main{margin:0;padding:16px 12px 30px}.brand b{font-size:30px}.brand-sub{display:none}.pressure-dial{height:130px!important}}
+@media(prefers-reduced-motion:reduce){.side-pill{transition:none!important;transform:none!important}}
+
+/* Single sidebar wordmark; static machine artwork. */
+.top{justify-content:flex-end}.art,.art *{animation:none!important;transition:none!important}.art .pour,.art .cupfill{display:none!important}
+@media(max-width:650px){.side-nav{flex-wrap:wrap;justify-content:center}.side-brand{flex-basis:100%;text-align:center;margin:4px 0 8px}.side-links{justify-content:center}}
+
+/* Consistent typography throughout the interface, including the wordmark. */
+body,button,input,select,textarea,h1,h2,h3,.side-brand,.snapshot-title,.passport h2,.passport-advice h3,.ratio strong,.preview-tile strong{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+
+/* Responsive desktop rail and mobile bottom navigation */
+.side-brand{position:fixed;top:30px;left:34px;margin:0;z-index:16;font-size:34px;text-align:left}
+.side-nav{top:92px;bottom:22px}
+main{min-width:0}.history-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+@media(max-width:900px){.side-brand{left:24px;top:24px}.side-nav{top:80px}}
+@media(max-width:760px){
+ .side-brand{position:relative;top:auto;left:auto;margin:0;padding:22px 20px 6px;font-size:32px;text-align:left;z-index:auto}
+ .side-nav{position:fixed;top:auto;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:auto;margin:0;padding:6px;border-radius:30px;display:block;z-index:15;max-width:540px;margin-inline:auto}
+ .side-links{display:flex;flex-direction:row;gap:4px;justify-content:stretch;width:100%}
+ .side-pill{flex:1;min-width:0;width:auto;min-height:54px;padding:6px 3px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:12px;text-align:center;will-change:auto}
+ .side-pill span{font-size:20px;line-height:1}.side-pill:active{scale:.96}.side-caption{display:none}
+ main{margin:0 auto;padding:10px 14px calc(110px + env(safe-area-inset-bottom,0px));max-width:620px}
+ .top{margin-bottom:8px}.workflow-tabs{max-width:none;margin:6px 0 16px}.workflow-tabs button{min-height:44px}
+ h1{font-size:32px}.intro{margin-bottom:16px}.machine{min-height:0;padding:12px 10px 16px}.art{max-width:350px}
+ .workflow-panel .stack,#afterInputs,.feedback{grid-template-columns:1fr}.workflow-panel .card{min-height:0}.feedback .notes{grid-column:auto}
+ #brew,.actions .primary{width:100%;min-height:48px}.actions{flex-wrap:wrap}.field{font-size:16px;min-height:44px}.pressure-dial{height:170px!important;max-width:340px!important;width:100%;touch-action:none}
+ .history-grid{grid-template-columns:1fr}.history{padding:15px}.passport{padding:16px}.passport-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.passport-stat{min-width:0;overflow-wrap:anywhere}.passport-stat strong{font-size:17px}
+ .settings-sheet{max-height:calc(100dvh - 32px - env(safe-area-inset-bottom,0px));padding:18px}.recommend{flex-wrap:wrap}.recommend button{white-space:normal}
+}
+@media(pointer:coarse){.side-pill{transform:none!important}.pressure-dial{cursor:default}}
+
+.side-pill .nav-icon{width:22px;height:22px;flex:none;display:block}
+#beforeInputs{display:grid;min-width:0}#beforeInputs>.card{min-width:0}
+@media(max-width:760px){
+ #stationView{display:flex;flex-direction:column}#stationView[hidden]{display:none!important}
+ #stationView>h1{order:0}#stationView>.intro{order:1}
+ #beforePanel{order:2;width:100%;margin:4px 0 12px}#stagewrap{order:3}#brewingPanel,#afterPanel{order:4;width:100%}
+ #beforeInputs{grid-template-columns:minmax(0,1fr);gap:8px}#beforeInputs>.card{padding:12px}
+ #beforePanel h2{font-size:19px;margin:0 0 8px}.side-pill .nav-icon{width:21px;height:21px}
+}
+
+#beforeInputs{display:grid!important} #beforeInputs>.card{display:block!important} #beforePanel:not([hidden]){display:block!important}
+#beforePanel{width:100%;margin:12px 0} #beforePanel[hidden]{display:none!important}
+
+#holdGlassConfirm{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+@media(max-width:760px){
+.side-brand{padding:10px 16px 2px;font-size:28px}main{padding-top:4px;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+#stationView>h1{font-size:25px;margin-bottom:3px}#stationView>.intro{font-size:12px;margin-bottom:8px}
+.machine{padding:8px;gap:6px}.machine .art{max-width:190px;max-height:155px;width:100%;height:auto}
+#beforePanel{margin:6px 0!important}#beforePanel h2{font-size:15px;margin:0 0 6px}
+#beforeInputs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
+#beforeInputs>.card{padding:8px;min-height:0}#beforeInputs>.card:first-child{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr;gap:4px 8px;align-items:center}
+#beforeInputs>.card:first-child .label{grid-column:1;grid-row:1}#beforeInputs>.card:first-child .sub{grid-column:2;grid-row:1;margin:0}#beans{grid-column:1;grid-row:2}#roast{grid-column:2;grid-row:2;min-width:0;width:100%}
+#beforeInputs .label{font-size:12px;margin-bottom:4px}#beforeInputs .field{min-height:40px;padding:6px;font-size:16px;margin:0}#beforeInputs .dial{display:none}#beforeInputs .grindvalue{font-size:20px}#beforeInputs .rangeends{margin:0}#beforeInputs #direction{font-size:12px;min-height:30px}#beforeInputs .dialrow{gap:0}#brew{min-height:44px}.side-pill{min-height:46px}
+}
+#coffeePicker{grid-column:1;grid-row:2;min-width:0}#coffeePicker input{width:100%;min-width:0}#coffeeForm{display:grid;gap:6px;margin-top:8px}#coffeeForm[hidden]{display:none}#catalogStatus{font-size:12px;margin-top:4px}.shotToggle{display:flex;gap:4px;margin:8px 0 12px}.shotToggle button{flex:1;border-radius:24px;padding:9px;border:1px solid currentColor;background:transparent;color:inherit}.shotToggle button[aria-pressed=true]{background:#79543d;color:white}#addCoffee,#saveCoffee,#cancelCoffee{font:inherit;font-size:12px;padding:6px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit}#coffeeDialog{width:min(440px,calc(100% - 32px));max-height:85dvh;overflow:auto;box-sizing:border-box;border:1px solid #aa968555;border-radius:24px;padding:22px;background:#faf5ee;color:#382b24;box-shadow:0 20px 80px #0005}#coffeeDialog::backdrop{background:#21160f66;backdrop-filter:blur(5px)}#coffeeDialog .field{width:100%;box-sizing:border-box}#coffeeForm{margin:0;gap:8px}#coffeeForm h2,#coffeeForm p{margin:0}#coffeeForm label{font-weight:600;font-size:13px}.coffeeHint,#coffeeNotice{font-size:13px}.coffeeMatches{display:grid;max-height:145px;overflow:auto;gap:2px}.coffeeMatches:empty{display:none}.coffeeMatches button{text-align:left;padding:9px 12px;border:0;border-radius:8px;background:#98765818;color:inherit;cursor:pointer}.coffeeMatches button:hover,.coffeeMatches button:focus-visible{background:#98765840}.coffeeActions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}#coffeeDialog.darkCoffee{background:#392b24;color:#fff4e7}#beforeInputs>.card:first-child{grid-template-columns:1fr!important}#coffeePicker{grid-column:1/-1;grid-row:auto;display:grid;gap:6px}#coffeePicker label{font-size:12px}#coffeePicker .coffeeMatches:empty{display:none}.coffeeActions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.coffeeActions button{background:transparent;color:inherit;border:0;padding:6px 0;cursor:pointer}#roastDateWrap[hidden]{display:none}#roastDateWrap #roast{width:100%}#coffeePicker .coffeeMatches button{color:inherit;background:transparent;border:1px solid #8885;border-radius:8px;padding:8px;text-align:left}#coffeePicker .coffeeMatches{display:grid;gap:4px;max-height:145px;overflow:auto}</style>
+</head>
+<body>
+<div aria-label="Crema" class="side-brand">crema<span>.</span></div><aside aria-label="Main navigation" class="side-nav glass"><nav class="side-links"><button aria-current="page" class="side-pill active" id="navEntry" type="button"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg> Entry</button><button class="side-pill" id="navHistory" type="button"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> History</button><button class="side-pill" id="navSettings" type="button"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M10 3h4l.7 2.5 2 .9 2.3-1.2 2 3.5-1.8 1.8v2.4l1.8 1.8-2 3.5-2.3-1.2-2 .9L14 21h-4l-.7-2.5-2-.9L5 18.8l-2-3.5 1.8-1.8v-2.4L3 9.3l2-3.5 2.3 1.2 2-.9Z"></path><circle cx="12" cy="12" r="3"></circle></svg> Settings</button></nav><div class="side-caption">Your daily espresso journal</div></aside>
+<main>
+<header class="top"><div class="topright"><span class="session">● Session only</span><button hidden="" id="openSettings">Settings</button></div></header>
+<nav aria-label="Shot stages" class="workflow-tabs" hidden="" id="workflowTabs"><button aria-pressed="true" data-phase="before" type="button">Before</button><button aria-pressed="false" data-phase="brewing" type="button">Brewing</button><button aria-pressed="false" data-phase="after" type="button">After</button></nav>
+<div class="history-nav" hidden=""><button id="openHistory" type="button">◷ Shot history</button><button hidden="" id="backStation" type="button">← Espresso station</button></div>
+<div class="station-view" id="stationView"><h1>Dial in your espresso</h1><p class="intro">Track the inputs, taste the result, refine the next shot.</p>
+<div class="stagewrap" id="stagewrap">
+<section class="stage">
+
+<div class="glass machine"><div class="eyebrow">Espresso station</div>
+<div class="art">
+<svg aria-label="Retro espresso machine with rounded body, pressure dial, portafilter and cup" role="img" viewbox="0 0 320 220">
+<defs>
+<lineargradient id="steel" x1="0" x2="1"><stop stop-color="var(--machine-a)"></stop><stop offset=".25" stop-color="var(--machine-c)"></stop><stop offset=".7" stop-color="var(--machine-b)"></stop><stop offset="1" stop-color="var(--machine-e)"></stop></lineargradient>
+<lineargradient id="hopperGlass"><stop stop-color="#8c8176" stop-opacity=".6"></stop><stop offset=".5" stop-color="#fff" stop-opacity=".6"></stop><stop offset="1" stop-color="#8c8176" stop-opacity=".6"></stop></lineargradient>
+<clippath id="hopperClip"><path d="M87 16H137L130 43H94Z"></path></clippath>
+</defs>
+<ellipse cx="160" cy="204" fill="#594b3d" opacity=".16" rx="105" ry="9"></ellipse>
+<rect fill="url(#steel)" height="154" rx="16" stroke="var(--machine-a)" stroke-width="1.5" width="190" x="65" y="43"></rect>
+<path d="M87 16H137L130 43H94Z" fill="url(#hopperGlass)" stroke="#a29a91"></path>
+<g class="hopperbeans" clip-path="url(#hopperClip)" fill="#6c4229"><ellipse cx="101" cy="35" rx="6" ry="4"></ellipse><ellipse cx="113" cy="33" rx="6" ry="4"></ellipse><ellipse cx="125" cy="35" rx="6" ry="4"></ellipse></g>
+<rect fill="#464542" height="7" rx="3" width="56" x="84" y="11"></rect>
+<rect fill="var(--machine-c)" height="49" rx="9" stroke="var(--machine-a)" width="174" x="73" y="50"></rect>
+<circle cx="160" cy="74" fill="#faf9f4" r="18" stroke="#999" stroke-width="3"></circle>
+<g stroke="#777" stroke-width="1.4"><path d="M160 59v4M146 66l3 2M174 66l-3 2M142 76h4M178 76h-4"></path></g>
+<path d="M160 74L151 65" stroke="#584638" stroke-width="2"></path>
+<circle cx="93" cy="74" fill="#999" r="8" stroke="#777"></circle>
+<circle cx="119" cy="74" fill="#c2c2bd" r="6" stroke="#999"></circle>
+<circle cx="201" cy="74" fill="#c2c2bd" r="6" stroke="#999"></circle>
+<circle cx="225" cy="74" fill="#999" r="8" stroke="#777"></circle>
+<rect fill="#555451" height="74" rx="5" width="138" x="91" y="104"></rect>
+<rect fill="#bdbdb8" height="15" rx="3" width="40" x="140" y="99"></rect>
+<rect fill="#aaa" height="9" rx="4" width="50" x="135" y="111"></rect>
+<path d="M181 116L220 127" stroke="#343431" stroke-linecap="round" stroke-width="9"></path>
+<path d="M231 105L221 161" stroke="#aaa" stroke-linecap="round" stroke-width="5"></path>
+<rect fill="url(#steel)" height="20" rx="5" width="176" x="72" y="177"></rect>
+<g opacity=".65" stroke="#777" stroke-width="1.5"><path d="M84 181v8M96 181v8M108 181v8M120 181v8M132 181v8M144 181v8M156 181v8M168 181v8M180 181v8M192 181v8M204 181v8M216 181v8M228 181v8"></path></g>
+<path d="M140 145H180L175 175H145Z" fill="#f5f0e6" stroke="#b9ae9d"></path>
+<path d="M180 150C197 145 197 169 177 167" fill="none" stroke="#f5f0e6" stroke-width="5"></path>
+<path class="cupfill" d="M144 161H176L173 173H147Z" fill="#986039"></path>
+<path class="pour" d="M160 120V150" fill="none" stroke="#986039" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<section class="workflow-panel" id="beforePanel"><h2>Prepare your coffee</h2><div class="shotToggle" role="group" aria-label="Shot type"><button type="button" id="singleShot" aria-pressed="false">Single</button><button type="button" id="doubleShot" aria-pressed="true">Double</button></div><div class="stack" id="beforeInputs"><div class="glass card" data-badge="1" tabindex="0"><div class="label"><span class="num">1</span> Beans</div><div id="coffeePicker"><label for="mainRoaster">Roaster</label><input class="field" id="mainRoaster" placeholder="Search roasters" autocomplete="off"/><div id="mainRoasterMatches" class="coffeeMatches"></div><label for="mainRoast">Roast name</label><input class="field" id="mainRoast" placeholder="Select a roaster first" autocomplete="off" disabled/><div id="mainRoastMatches" class="coffeeMatches"></div><input id="beans" type="hidden"/><datalist id="coffeeOptions"></datalist><div class="coffeeActions"><button type="button" id="addCoffee">+ Add coffee</button><button type="button" id="toggleRoastDate" aria-expanded="false">+ Add roast date</button></div><div id="roastDateWrap" hidden><label for="roast">Roast date (optional)</label><input class="field" id="roast" type="date"/></div><div id="catalogStatus" role="status"></div></div></div><div class="glass card" data-badge="2" tabindex="0"><div class="label"><span class="num">2</span> Dose <span class="unit">g</span></div><input aria-label="Dose in grams" class="field bigfield" id="dose" max="100" min="0.1" placeholder="—" step="0.1" type="number"/></div><div class="glass card" data-badge="3" tabindex="0"><div class="label"><span class="num">3</span> Grind setting</div><div class="dialrow"><div class="dial" id="dial"></div><div style="flex:1"><span class="grindvalue" id="grindval">5</span><input aria-label="Grind setting" id="grind" max="16" min="1" type="range" value="5"/></div></div><div class="rangeends"><span>1</span><span>16</span></div><select aria-label="Finer direction" class="field" id="direction"><option value="lower">Lower = finer</option><option value="higher">Higher = finer</option></select></div></div></section><div hidden="" id="brewingTimer">00:00.0</div><button class="primary brew" id="brew">▶ Start brew</button><div aria-live="polite" class="status" id="brewstatus">Ready to pull a shot</div>
+</div>
+
+</section>
+<svg aria-hidden="true" class="arrowlayer" id="arrows"><defs><marker id="arrowhead" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5"><path d="M0 0L7 3.5 0 7Z" fill="#ad643b"></path></marker></defs><path fill="none" id="arrowpath" marker-end="url(#arrowhead)" stroke="#ad643b" stroke-dasharray="5 4" stroke-width="2" visibility="hidden"></path></svg>
+</div>
+
+<div class="workflow-panel" hidden="" id="brewingPanel"><p class="intro" style="text-align:center">Your extraction is in progress. Focus on the pull.</p></div>
+<section class="workflow-panel" hidden="" id="afterPanel"><h2>Review your extraction</h2><p class="intro">Enter the observed pressure and measured yield after brewing.</p><div id="afterInputs"><div class="glass card" data-badge="6" tabindex="0"><div class="label"><span class="num">6</span> Yield out <span class="unit">g</span></div><input aria-label="Yield in grams" class="field bigfield" id="yield" min="0.1" placeholder="—" step="0.1" type="number"/></div><div class="glass card" data-badge="4" tabindex="0"><div class="label"><span class="num">4</span> Pressure</div>
+<svg aria-label="Observed pressure position" aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-valuetext="Espresso range" class="gauge pressure-dial" id="pressureDial" role="slider" tabindex="0" viewbox="0 0 180 85"><path d="M24.22 53.06 A70 70 0 0 1 60.42 13.56" fill="none" stroke="#bd9270" stroke-width="10"></path><path d="M60.42 13.56 A70 70 0 0 1 119.58 13.56" fill="none" stroke="#779e80" stroke-width="10" transform="translate(0 0)"></path><path d="M119.58 13.56 A70 70 0 0 1 155.78 53.06" fill="none" stroke="#c57e69" stroke-width="10"></path><g id="needle" transform="rotate(0 90 77)"><path d="M87 77L90 23 93 77Z" fill="var(--ink)"></path><circle cx="90" cy="77" fill="var(--accent)" r="5"></circle></g></svg>
+<div class="rangeends"><span>Under</span><span>Espresso</span><span>Over</span></div>
+<input aria-label="Internal pressure gauge position" class="pressure-range" id="pressure" max="100" min="0" type="range" value="50"/><div class="pressure-entry"><input id="pressureBar" type="hidden"/><p class="gauge-help">Drag the needle to match where your machine gauge sat during the pull.</p></div><div class="pressure-label" id="pressurelabel">Espresso range</div></div><div class="glass card" data-badge="5" tabindex="0"><div class="label"><span class="num">5</span> Shot time <span class="unit">s</span></div><input aria-label="Shot time in seconds" class="field bigfield" id="time" min="0" placeholder="—" step="0.1" type="number"/></div></div>
+<section class="glass result"><div><div class="eyebrow">Result ratio</div><div class="ratio"><strong id="ratio">1 : —</strong><span class="pill" id="ratiostatus">Awaiting shot</span></div><p class="aim">A 1:2 ratio is a useful starting point; taste determines the next adjustment.</p></div>
+<div class="recommend" hidden="" id="recommend"><div><div class="eyebrow">Next shot</div><h2 id="nexttitle"></h2><p id="nextdetail"></p></div><button class="primary" id="apply">Apply to inputs</button></div></section>
+<section class="feedback">
+<div class="glass"><h3>Taste</h3><div class="choices" id="taste"><button data-v="Sour">Sour</button><button class="selected" data-v="Balanced">Balanced</button><button data-v="Bitter">Bitter</button></div></div>
+<div class="glass"><h3>Rating</h3><div aria-label="Shot rating" class="stars" id="stars"></div></div>
+<div class="glass notes"><h3>Notes</h3><textarea aria-label="Tasting notes" class="field" id="notes" placeholder="Body, sweetness, finish…"></textarea></div>
+</section>
+<div class="actions"><span class="message" id="message" role="status"></span><button class="primary" id="save">Save shot</button></div>
+</section></div><div class="history-view" hidden="" id="historyView"><section class="glass history"><div class="historyhead"><h2>History</h2><span class="pill" id="count">0 shots</span></div><div id="history"><p class="empty">Saved shots will appear here for this session.</p></div></section>
+<div class="glass passport" hidden="" id="passport"></div></div><div class="foot">Crema · <span id="storageMode">Guest session · history clears on refresh</span></div>
+</main>
+<div aria-labelledby="settingsTitle" aria-modal="true" class="settings-panel" id="settingsPanel" role="dialog">
+<section class="glass settings-sheet">
+<div class="settings-head"><div><div class="eyebrow">Personalize Crema</div><h2 id="settingsTitle">Settings</h2><p>Make your espresso station feel like yours.</p></div><button aria-label="Close settings" id="closeSettings">✕</button></div>
+<div class="setting-row"><div class="setting-title">Machine color</div><div class="setting-help">Choose the finish of your espresso machine.</div><div class="swatches" id="machineSwatches">
+<button aria-pressed="true" class="swatch" data-color="chrome"><span class="swatch-dot" style="background:linear-gradient(120deg,#747779,#f4f4f1 35%,#9b9e9f 65%,#e8e9e7)"></span>Chrome</button>
+<button aria-pressed="false" class="swatch" data-color="beige"><span class="swatch-dot" style="background:#e4d5bb"></span>Beige</button>
+<button aria-pressed="false" class="swatch" data-color="black"><span class="swatch-dot" style="background:#303336"></span>Black</button>
+</div></div>
+<div class="setting-row"><div class="setting-title">Appearance</div><div class="setting-help">Switch instantly between light and dark mode.</div><div aria-label="Appearance" class="theme-pill" data-theme="light" id="themePill" role="group"><i aria-hidden="true" class="glider"></i><button aria-pressed="true" data-theme-choice="light" type="button">☀ Light</button><button aria-pressed="false" data-theme-choice="dark" type="button">☾ Dark</button></div></div>
+<div class="setting-row"><div class="setting-title">Liquid glass</div><div class="setting-help">Fine-tune the surfaces across Crema.</div><button class="glass-open" id="openGlassDialog"><span><strong id="glassCurrentName">Frosted glass</strong><small id="glassCurrentDetail">Balanced blur and soft reflections</small></span><span class="chevron">›</span></button></div>
+<div class="setting-row"><div class="setting-title">Account</div><div class="account-placeholder"><div id="accountState" role="status">Checking account…</div><button id="googleLogin" type="button" style="margin-top:10px" disabled>Continue with Google</button><button id="logout" type="button" hidden>Sign out</button><p id="cloudStatus" role="status" style="margin-top:8px"></p></div></div>
+<div class="settings-actions"><button id="cancelSettings">Cancel</button><button class="primary" id="saveSettings">Apply settings</button></div>
+</section>
+</div>
+<div aria-labelledby="glassDialogTitle" aria-modal="true" class="glass-dialog" id="glassDialog" role="dialog">
+<section class="glass glass-sheet"><div class="settings-head"><div><div class="eyebrow">Personalize Crema</div><h2 id="glassDialogTitle">Liquid glass</h2><p>Move across the spectrum and preview the surface live.</p></div><button aria-label="Close liquid glass preview" id="closeGlassDialog">✕</button></div>
+<input aria-label="Liquid glass amount" class="glass-control" id="glassAmount" max="100" min="0" step="1" type="range" value="50"/><div class="glass-labels"><span>Flat</span><span>Frosted</span><span>Glossy</span></div><div class="preview-label">Live preview</div><div class="preview-tile" id="glassPreview"><strong>Your shot summary</strong><span>18 g in · 36 g out · 28 seconds</span></div><div class="setting-help" id="glassDescription" style="margin:9px 0 0">Frosted glass · soft blur and subtle depth.</div>
+<button class="hold-confirm" id="holdGlassConfirm"><span id="holdLabel">Apply appearance</span></button>
+</section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<dialog id="coffeeDialog" aria-labelledby="coffeeTitle"><div id="coffeeForm"><h2 id="coffeeTitle">Add coffee</h2><p class="coffeeHint">Choose an existing coffee or add a new one.</p><label for="roasterName">Roaster</label><input class="field" id="roasterName" placeholder="Search or enter roaster" maxlength="120" autocomplete="off"/><div id="roasterMatches" class="coffeeMatches"></div><label for="coffeeName">Roast name</label><input class="field" id="coffeeName" placeholder="Search or enter roast" maxlength="120" autocomplete="off"/><div id="roastMatches" class="coffeeMatches"></div><datalist id="roasterOptions"></datalist><p id="coffeeNotice" role="status"></p><div class="coffeeActions"><button type="button" id="cancelCoffee">Cancel</button><button class="primary" type="button" id="saveCoffee">Add and select</button></div></div></dialog><script>
+const $=id=>document.getElementById(id);
+let brewWakeLock=null;
+async function requestBrewWakeLock(){if(!running||!navigator.wakeLock||document.visibilityState!=="visible")return;try{const lock=await navigator.wakeLock.request("screen");if(!running){await lock.release();return}brewWakeLock=lock}catch(e){}}
+function releaseBrewWakeLock(){if(brewWakeLock){brewWakeLock.release().catch(()=>{});brewWakeLock=null}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&running)requestBrewWakeLock()});
+let cloudUser=null, cloudReady=false, saving=false, cloud=null, authEpoch=0, prefQueue=Promise.resolve(), authBusy=false;
+let taste="Balanced",rating=0,shots=[],running=false,stopped=false,start=0,tick=null,proposal=null,applied=false,flowDelay=null,manual=false;
+const art=document.querySelector(".art");
+function updateHopper(){art.classList.toggle("loaded",Boolean($("beans").value.trim())&&valid("dose"))}
+const num=id=>Number($(id).value);
+const valid=id=>$(id).value!==""&&num(id)>0&&Number.isFinite(num(id));
+const round=n=>Math.round(n*10)/10;
+function pressureZone(){let p=num("pressure");return p<32?"Under":p>68?"Over":"Espresso"}
+function updatePressure(){let p=num("pressure");$("needle").setAttribute("transform","rotate("+(-70+1.4*p)+" 90 77)");const zone=pressureZone();$("pressurelabel").textContent=zone==="Espresso"?"Espresso range":zone+" range";$("pressureDial").setAttribute("aria-valuenow",p);$("pressureDial").setAttribute("aria-valuetext",zone+" range");$("pressureBar").value=(p/100*15).toFixed(1);update()}
+function updateDial(){let g=num("grind");$("grindval").textContent=g;$("dial").style.setProperty("--angle",(-135+(g-1)*270/15)+"deg")}
+function sameRecipe(x,s){return !!s.shotType&&x.shotType===s.shotType&&(s.coffeeId?x.coffeeId===s.coffeeId:x.beans===s.beans)}
+function dialAdvice(s,prior){
+ const d=Number(s.dose),y=Number(s.yield),t=Number(s.time),p=Number(s.pressureBar??s.pressure),ratio=d>0?y/d:0;
+ const observations=[];if(s.shotType){const single=s.shotType==='single';observations.push(`${single?"Single":"Double"} basket: use its rated capacity; a 1:2 ratio is a starting point, not a rule.`);if(d<(single?7:16)||d>(single?10:20))observations.push("Dose is outside a common starting range for this basket; check basket capacity before adjusting grind.");}if(d>0&&y>0)observations.push(`Your ${d} g dose and ${y} g yield give a 1:${ratio.toFixed(2)} brew ratio.`);
+ if(Number.isFinite(t)&&t>0)observations.push(`Extraction took ${t.toFixed(1)} seconds.`);
+ if(s.pressureBar!=null&&Number.isFinite(p)&&p>0)observations.push(`You observed approximately ${p.toFixed(1)} bar; pressure alone does not determine extraction quality.`);
+ const taste=(s.taste||'').toLowerCase();let title='Keep this recipe',action='If you enjoyed the flavor, repeat the same settings to confirm consistency.';
+ if(taste==='sour'){
+  if(t>33 || (s.pressureBar!=null&&p>11)){title='Check for uneven extraction';action='Sourness alongside a slow pull or unusually high pressure can suggest uneven flow. Check puck preparation and distribution before grinding finer.'}
+  else if(ratio<1.8){title='Try a slightly longer yield';action=`Keep your ${d} g dose and grind, and try about ${(d*2).toFixed(1)} g out. Change only the yield target.`}
+  else{title='Try a slightly finer grind';action='Keep dose and target yield steady. Move one small grind step finer and compare flavor and flow.'}
+ }else if(taste==='bitter'){
+  if(ratio>2.3){title='Try a shorter yield';action=`Keep dose and grind steady, and stop closer to ${(d*2).toFixed(1)} g out.`}
+  else if(t>33){title='Try a slightly coarser grind';action='Keep dose and target yield unchanged and move one small grind step coarser.'}
+  else{title='Reduce extraction slightly';action='Try a slightly shorter yield while keeping dose and grind consistent; taste again.'}
+ }else if(taste==='balanced'){
+  if(s.pressureBar!=null&&(p>11||p<5)){title='Balanced flavor — verify pressure';action='Taste is the strongest signal. Keep the recipe, but check whether the unusual observed pressure repeats on your machine.'}
+ }else{title='Add tasting feedback';action='Select Sour, Balanced, or Bitter to get a more targeted next-shot recommendation.'}
+ if(prior&&sameRecipe(prior,s)){observations.push(`Previous shot with these beans: ${prior.time} s, ${prior.yield} g out at grind ${prior.grind}. Compare taste before changing more than one variable.`)}
+ if(s.roast){const age=Math.round((new Date(s.date||Date.now())-new Date(s.roast))/86400000);if(Number.isFinite(age)&&age>=0)observations.push(`Beans were approximately ${age} days past roast when recorded; freshness can affect flow and flavor.`)}
+ return {title,action,observations};
+}
+function recommend(){let s={shotType:window.brewInputs?.shotType??shotType,coffeeId:window.brewInputs?.coffeeId??selectedCoffee(),dose:window.brewInputs?.dose??num('dose'),yield:num('yield'),time:num('time'),pressureBar:valid('pressureBar')?num('pressureBar'):null,grind:window.brewInputs?.grind??num('grind'),taste,beans:window.brewInputs?.beans??$('beans').value,roast:$('roast').value};let a=dialAdvice(s,shots.find(x=>sameRecipe(x,s)));return {title:a.title,detail:a.action,type:'none'};}
+
+function update(){
+ let complete=(stopped||manual)&&!running&&(window.brewInputs?.dose>0||valid("dose"))&&valid("time")&&valid("yield");
+ updateHopper();
+ let shotDose=window.brewInputs?.dose??num("dose"); let ratio=shotDose>0&&valid("yield")?num("yield")/shotDose:null;
+ $("ratio").textContent=ratio===null?"1 : —":"1 : "+ratio.toFixed(2);
+ $("ratiostatus").textContent=ratio===null?"Awaiting shot":Math.abs(ratio-2)<=.1?"Near target":ratio<2?"Short ratio":"Long ratio";
+ $("recommend").hidden=!complete;
+ proposal=complete?recommend():null;
+ if(proposal){$("nexttitle").textContent=proposal.title;$("nextdetail").textContent=proposal.detail;$("apply").hidden=proposal.type==="none"||applied}
+ $("save").disabled=!complete||saving||!cloudReady;
+}
+
+const settingsPanel=$("settingsPanel"),root=document.documentElement;
+const machinePalette={chrome:["#777b7d","#c5c7c6","#f0f0ed","#a8aaa9","#777b7d"],beige:["#c4b49e","#e2d2bb","#e9dcc8","#d6c6af","#b8a58d"],black:["#202123","#333436","#3b3c3d","#2b2d2f","#1b1c1e"]};
+let savedSettings={machine:"chrome",theme:"light",glass:50};
+try{const stored=JSON.parse(localStorage.getItem("crema-settings")||"null");if(stored&&machinePalette[stored.machine]&&["light","dark"].includes(stored.theme)&&Number.isFinite(stored.glass))savedSettings={machine:stored.machine,theme:stored.theme,glass:Math.max(0,Math.min(100,stored.glass))}}catch(e){}
+let pending={...savedSettings};
+function setMachine(color){let c=machinePalette[color]||machinePalette.chrome;["a","b","c","d","e"].forEach((k,i)=>root.style.setProperty("--machine-"+k,c[i]));root.dataset.machine=color;}
+function glassVars(value,target){let v=Number(value),t=v/100,blur=Math.round(30*t),alpha=.9-.52*t,shine=.28+.68*t,shadow=.03+.17*t;target.style.setProperty("--glass-alpha",alpha);target.style.setProperty("--glass-blur",blur+"px");target.style.setProperty("--glass-shine",shine);target.style.setProperty("--glass-shadow-alpha",shadow);target.dataset.glass=String(v);}
+function applyTheme(theme,el=root){el.dataset.theme=theme;}
+function glassName(v){return v<25?"Flat":v<75?"Frosted glass":"Glossy glass"}
+function glassDetail(v){return v<25?"Clean, minimal surfaces":v<75?"Soft blur and balanced depth":"High shine, reflections and depth"}
+function updatePreview(){let v=Number($("glassAmount").value),preview=$("glassPreview"),t=v/100,blur=Math.round(30*t),alpha=.9-.52*t,shine=.28+.68*t;glassVars(v,preview);preview.style.backdropFilter=preview.style.webkitBackdropFilter=blur?`blur(${blur}px) saturate(${100+Math.round(t*65)}%)`:"none";preview.style.background=`rgba(255,255,255,${alpha})`;preview.style.borderColor=`rgba(255,255,255,${shine})`;preview.style.boxShadow=`0 ${Math.round(4+14*t)}px ${Math.round(14+34*t)}px rgba(87,57,42,${.03+.17*t}),inset 0 1px 0 rgba(255,255,255,${shine})`;$("glassDescription").textContent=glassDetail(v)+".";}
+function persistSettings(){if(cloudUser){queuePreferences();return}try{localStorage.setItem("crema-settings",JSON.stringify(savedSettings))}catch(e){}}
+function syncSettings(){document.querySelectorAll(".swatch").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===pending.machine)));$("themePill").dataset.theme=pending.theme;document.querySelectorAll("[data-theme-choice]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeChoice===pending.theme)));$("glassAmount").value=pending.glass;$("glassCurrentName").textContent=glassName(savedSettings.glass);$("glassCurrentDetail").textContent=glassDetail(savedSettings.glass);updatePreview();}
+function openSettings(){pending={...savedSettings};syncSettings();settingsPanel.classList.add("open");$("closeSettings").focus();}
+function closeSettings(){settingsPanel.classList.remove("open");}
+$("openSettings").onclick=openSettings;$("closeSettings").onclick=closeSettings;$("cancelSettings").onclick=closeSettings;
+settingsPanel.addEventListener("click",e=>{if(e.target===settingsPanel)closeSettings()});settingsPanel.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings()});
+$("machineSwatches").onclick=e=>{let b=e.target.closest("button[data-color]");if(!b)return;pending.machine=b.dataset.color;syncSettings()};
+document.querySelectorAll("[data-theme-choice]").forEach(b=>b.addEventListener("click",()=>{let theme=b.dataset.themeChoice;pending.theme=theme;savedSettings.theme=theme;applyTheme(theme);persistSettings();syncSettings();}));
+$("saveSettings").onclick=()=>{savedSettings.machine=pending.machine;persistSettings();setMachine(savedSettings.machine);closeSettings();};
+const glassDialog=$("glassDialog");let glassOriginal=savedSettings.glass,confirmGlass=false;
+function resetGlassConfirm(){confirmGlass=false;$("holdLabel").textContent="Apply appearance";}
+$("openGlassDialog").onclick=()=>{glassOriginal=savedSettings.glass;pending.glass=glassOriginal;$("glassAmount").value=glassOriginal;resetGlassConfirm();updatePreview();glassDialog.classList.add("open");$("closeGlassDialog").focus()};
+function closeGlass(){resetGlassConfirm();glassDialog.classList.remove("open");}
+$("closeGlassDialog").onclick=closeGlass;glassDialog.addEventListener("click",e=>{if(e.target===glassDialog)closeGlass()});
+$("glassAmount").oninput=()=>{pending.glass=Number($("glassAmount").value);resetGlassConfirm();updatePreview()};
+$("holdGlassConfirm").onclick=()=>{if(!confirmGlass){confirmGlass=true;$("holdLabel").textContent="Confirm appearance change";return;}savedSettings.glass=pending.glass;glassVars(savedSettings.glass,root);persistSettings();$("glassCurrentName").textContent=glassName(savedSettings.glass);$("glassCurrentDetail").textContent=glassDetail(savedSettings.glass);closeGlass();};
+
+setMachine(savedSettings.machine);applyTheme(savedSettings.theme);glassVars(savedSettings.glass,root);
+
+$("grind").oninput=()=>{updateDial();update()};
+$("pressure").oninput=updatePressure;
+const pressureDial=$("pressureDial");
+function setPressureFromPointer(e){const rect=pressureDial.getBoundingClientRect();const x=(e.clientX-rect.left)/rect.width*180-90;const y=(e.clientY-rect.top)/rect.height*85-77;const angle=Math.atan2(x,-y)*180/Math.PI;$("pressure").value=Math.round(Math.max(0,Math.min(100,(angle+70)/140*100)));updatePressure()}
+pressureDial.addEventListener("pointerdown",e=>{pressureDial.setPointerCapture(e.pointerId);setPressureFromPointer(e)});
+pressureDial.addEventListener("pointermove",e=>{if(pressureDial.hasPointerCapture(e.pointerId))setPressureFromPointer(e)});
+pressureDial.addEventListener("keydown",e=>{let step=e.shiftKey?10:2;if(["ArrowRight","ArrowUp","ArrowLeft","ArrowDown","Home","End"].includes(e.key)){e.preventDefault();$("pressure").value=e.key==="Home"?0:e.key==="End"?100:Math.max(0,Math.min(100,num("pressure")+(["ArrowRight","ArrowUp"].includes(e.key)?step:-step)));updatePressure()}});
+["beans","dose","time","yield","direction"].forEach(id=>$(id).addEventListener("input",()=>{applied=false;if((id==="time"||id==="yield")&&!running){manual=true;window.brewInputs=null}update()}));
+$("brew").onclick=()=>{
+ if(!running){if(!valid("dose")||!$("beans").value.trim()){$("brewstatus").textContent="Enter beans and a positive dose first.";return}
+ window.brewInputs={shotType,coffeeId:selectedCoffee(),beans:$("beans").value,roast:$("roast").value,dose:num("dose"),grind:num("grind"),direction:$("direction").value};
+ manual=false;art.classList.remove("settled","pulling");$("yield").value="";
+ flowDelay=setTimeout(()=>{if(running)art.classList.add("pulling")},1800);
+ running=true;requestBrewWakeLock();stopped=false;applied=false;start=performance.now();setPhase("brewing");$("time").value="0.0";$("time").readOnly=true;$("brew").textContent="■ Finish Brewing";$("brewstatus").textContent="Brew in progress";$("message").textContent="";tick=setInterval(()=>{const sec=(performance.now()-start)/1000;$("time").value=sec.toFixed(1);$("brewingTimer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+(sec%60).toFixed(1).padStart(4,"0");},80);
+ }else{clearInterval(tick);clearTimeout(flowDelay);if(art.classList.contains("pulling"))art.classList.add("settled");art.classList.remove("pulling");$("time").value=((performance.now()-start)/1000).toFixed(1);running=false;releaseBrewWakeLock();stopped=true;$("time").readOnly=false;setPhase("after");$("brew").textContent="▶ Start brew";$("brewstatus").textContent="Shot finished · enter yield, pressure and taste"}
+ update();
+};
+$("taste").onclick=e=>{let b=e.target.closest("button[data-v]");if(!b)return;taste=b.dataset.v;Array.from($("taste").children).forEach(x=>x.classList.toggle("selected",x===b));applied=false;update()};
+for(let i=1;i<=5;i++){let b=document.createElement("button");b.textContent="★";b.setAttribute("aria-label",i+" stars");b.dataset.v=i;$("stars").append(b)}
+function setRating(n){rating=n;Array.from($("stars").children).forEach(b=>{b.classList.toggle("selected",Number(b.dataset.v)<=n);b.setAttribute("aria-pressed",Number(b.dataset.v)===n)})}
+$("stars").onclick=e=>{let b=e.target.closest("button");if(b)setRating(Number(b.dataset.v))};
+$("apply").onclick=()=>{if(!proposal)return;let p=proposal;if(p.type==="grind"){$("grind").value=p.value;updateDial()}else if(p.type==="dose")$("dose").value=p.value;applied=true;$("message").textContent="Next-shot input updated.";$("apply").hidden=true};
+$("save").onclick=async()=>{
+ if(saving||!cloudReady)return;
+ if(!(stopped||manual)||running||!(window.brewInputs?.dose>0||valid("dose"))||!valid("time")||!valid("yield"))return;
+ // Preserve the brewed inputs if a recommendation was applied before saving.
+ let snap=window.brewInputs||{};
+ let shot={shotType:snap.shotType??shotType,coffeeId:snap.coffeeId??selectedCoffee(),beans:snap.beans??$("beans").value,roast:snap.roast??$("roast").value,dose:snap.dose??num("dose"),grind:snap.grind??num("grind"),direction:snap.direction??$("direction").value,pressure:num("pressure"),pressureBar:valid("pressureBar")?num("pressureBar"):null,date:new Date().toISOString(),time:num("time"),yield:num("yield"),taste,rating,notes:$("notes").value};
+ if(cloudUser){saving=true;update();const owner=cloudUser.id,epoch=authEpoch;try{const {data,error}=await cloud.from("shots").insert(toRow(shot,owner)).select().single();if(error)throw error;if(epoch!==authEpoch)return;shot=fromRow(data)}catch(e){if(epoch===authEpoch)$("message").textContent="Cloud save failed. Your shot is still here; retry Save shot.";return}finally{saving=false;update()}}
+ shots.unshift(shot);renderHistory();setPhase("before");$("message").textContent="Shot saved to this session.";stopped=false;manual=false;art.classList.remove("settled","pulling");$("yield").value="";$("time").value="";$("notes").value="";setRating(0);taste="Balanced";Array.from($("taste").children).forEach(b=>b.classList.toggle("selected",b.dataset.v===taste));$("brewstatus").textContent=cloudUser?"Shot saved to your account":"Shot saved for this session";window.brewInputs=null;update();
+};
+function renderHistory(){
+ $('count').textContent=shots.length+' shot'+(shots.length===1?'':'s');$('history').replaceChildren();$('history').className='history-grid';
+ if(!shots.length){const p=document.createElement('p');p.className='empty';p.textContent=cloudUser?'No saved shots yet.':'Saved shots will appear here for this session.';$('history').append(p);return}
+ shots.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='snapshot';const ratio=s.dose>0?(s.yield/s.dose).toFixed(2):'—';const date=s.date?new Date(s.date).toLocaleDateString(): 'Session shot';
+ const title=document.createElement('div');title.className='snapshot-meta';title.textContent=date+' · SHOT #'+String(shots.length-i).padStart(3,'0');
+ const name=document.createElement('div');name.className='snapshot-title';name.textContent=s.beans||'Unnamed coffee';
+ const metrics=document.createElement('div');metrics.className='snapshot-metrics';[['DOSE',s.dose+' g'],['YIELD',s.yield+' g'],['TIME',s.time+' s']].forEach(([label,value])=>{const d=document.createElement('div'),sm=document.createElement('small'),strong=document.createElement('strong');sm.textContent=label;strong.textContent=value;d.append(sm,strong);metrics.append(d)});
+ const foot=document.createElement('div');foot.className='snapshot-bottom';foot.textContent=(s.shotType?s.shotType+' · ':'')+s.taste+' · 1:'+ratio+' · '+(s.pressureBar==null?'Pressure not recorded':s.pressureBar+' bar')+'  ›';
+ b.append(title,name,metrics,foot);b.onclick=()=>openPassport(i);$('history').append(b)})
+}
+function openPassport(i){const s=shots[i];if(!s)return;const p=$('passport');p.replaceChildren();$('history').parentElement.hidden=true;p.hidden=false;
+ const back=document.createElement('button');back.className='back-link';back.textContent='← All shots';back.onclick=()=>{p.hidden=true;$('history').parentElement.hidden=false};p.append(back);
+ const label=document.createElement('div');label.className='eyebrow';label.textContent='CREMA / ESPRESSO PASSPORT';p.append(label);
+ const heading=document.createElement('h2');heading.textContent=s.beans||'Unnamed coffee';p.append(heading);
+ const meta=document.createElement('p');meta.className='intro';meta.textContent=(s.date?new Date(s.date).toLocaleString():'Session shot')+' · '+s.taste+(s.rating?' · '+s.rating+'/5 stars':'');p.append(meta);
+ const grid=document.createElement('div');grid.className='passport-grid';[['Shot type',s.shotType||'Not recorded'],['Dose',s.dose+' g'],['Yield',s.yield+' g'],['Brew ratio','1:'+(s.yield/s.dose).toFixed(2)],['Time',s.time+' s'],['Grind',s.grind+' / 16'],['Pressure',s.pressureBar==null?'Not recorded':s.pressureBar+' bar'],['Roast date',s.roast||'Not recorded'],['Taste',s.taste],['Rating',s.rating?s.rating+'/5':'Not rated']].forEach(([k,v])=>{const cell=document.createElement('div');cell.className='passport-stat';const small=document.createElement('small'),strong=document.createElement('strong');small.textContent=k;strong.textContent=v;cell.append(small,strong);grid.append(cell)});p.append(grid);
+ if(s.notes){const notes=document.createElement('div');notes.className='passport-notes';notes.textContent='Tasting notes · '+s.notes;p.append(notes)}
+ const a=s.advice||dialAdvice(s,shots.slice(i+1).find(x=>sameRecipe(x,s)));const box=document.createElement('div');box.className='passport-advice';const h=document.createElement('h3');h.textContent='✦ Dial-in recommendation: '+a.title;const para=document.createElement('p');para.textContent=a.action;box.append(h,para);a.observations.forEach(v=>{const line=document.createElement('p');line.style.marginTop='8px';line.style.fontSize='13px';line.textContent='• '+v;box.append(line)});p.append(box);
+ const load=document.createElement('button');load.className='primary';load.style.marginTop='15px';load.textContent='Use these settings for next shot';load.onclick=()=>{if(running)return;restoreCoffee(s);setShotType(s.shotType||'double');setRoastDate(s.roast);$('dose').value=s.dose;$('grind').value=s.grind;$('direction').value=s.direction;updateDial();setPhase('before');showStation();update()};p.append(load);if(cloudUser&&s.id){const del=document.createElement('button');del.textContent='Delete shot';del.style.margin='15px 8px';del.onclick=async()=>{if(!confirm('Permanently delete this shot?'))return;const epoch=authEpoch;del.disabled=true;try{const {error}=await cloud.from('shots').delete().eq('id',s.id).eq('user_id',cloudUser.id);if(error)throw error;if(epoch!==authEpoch)return;shots=shots.filter(x=>x.id!==s.id);showHistory()}catch(e){if(epoch===authEpoch){del.disabled=false;alert('Could not delete shot. Try again.')}}};p.append(del)}
+}
+
+let hoverCard=null;
+function showArrow(card){
+ if(matchMedia("(max-width:850px)").matches)return;
+ if(hoverCard)hoverCard.classList.remove("active");hoverCard=card;card.classList.add("active");
+ let badge=$("badge"+card.dataset.badge);if(!badge)return;badge.classList.add("lit");
+ let root=$("stagewrap").getBoundingClientRect(),c=card.getBoundingClientRect(),b=badge.getBoundingClientRect(),left=c.left<root.left+root.width/2;
+ let x1=(left?c.right:c.left)-root.left,y1=c.top+c.height/2-root.top,x2=b.left+b.width/2-root.left,y2=b.top+b.height/2-root.top;
+ let gap=left?x1+9:x1-9;
+ $("arrows").setAttribute("viewBox","0 0 "+root.width+" "+root.height);
+ $("arrowpath").setAttribute("d","M"+x1+" "+y1+" L"+gap+" "+y1+" L"+gap+" "+y2+" L"+x2+" "+y2);
+ $("arrowpath").setAttribute("visibility","visible");
+}
+function hideArrow(){document.querySelectorAll(".badgeGroup.lit").forEach(b=>b.classList.remove("lit"));if(hoverCard)hoverCard.classList.remove("active");hoverCard=null;$("arrowpath").setAttribute("visibility","hidden")}
+document.querySelectorAll(".card[data-badge]").forEach(c=>{c.addEventListener("mouseenter",()=>{hideArrow();showArrow(c)});c.addEventListener("mouseleave",()=>{hideArrow();if(c.contains(document.activeElement))showArrow(c)});c.addEventListener("focusin",()=>{hideArrow();showArrow(c)});c.addEventListener("focusout",e=>{if(!c.contains(e.relatedTarget))hideArrow()})});
+window.addEventListener("resize",hideArrow);
+updateDial();updatePressure();
+
+// Rearrange existing controls without duplicating IDs or replacing core shot logic.
+const stationView=$('stationView'),historyView=$('historyView');
+let activePhase='before',hasFinished=false;
+function setPhase(phase){
+ activePhase=phase;if(phase==='after')hasFinished=true;
+ $('workflowTabs').hidden=!hasFinished||!historyView.hidden;
+ document.querySelectorAll('#workflowTabs button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.phase===phase));b.disabled=running});
+ $('beforePanel').hidden=phase!=='before';$('brewingPanel').hidden=phase!=='brewing';$('afterPanel').hidden=phase!=='after';
+ $('brewingTimer').hidden=phase!=='brewing';
+ $('brew').hidden=phase==='after'||(phase==='brewing'&&!running);
+ $('brew').textContent=running?'■ Finish Brewing':'▶ Start Brew';
+ $('brewstatus').textContent=phase==='before'?'Ready to pull a shot':phase==='brewing'?(running?'Shot in progress':'Completed extraction'):'Extraction complete · record your results';
+}
+function showStation(){stationView.hidden=false;historyView.hidden=true;$('workflowTabs').hidden=!hasFinished;$('backStation').hidden=true;$('openHistory').hidden=false;}
+function showHistory(){stationView.hidden=true;historyView.hidden=false;$('workflowTabs').hidden=true;$('backStation').hidden=false;$('openHistory').hidden=true;$('passport').hidden=true;document.querySelector('.history').hidden=false;renderHistory()}
+$('openHistory').onclick=showHistory;
+$('backStation').onclick=showStation;
+function setNav(which){document.querySelectorAll('.side-pill').forEach(b=>{const active=b.id==='nav'+which;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+$('navEntry').onclick=()=>{showStation();setNav('Entry')};
+$('navHistory').onclick=()=>{showHistory();setNav('History')};
+$('navSettings').onclick=()=>{openSettings();$('workflowTabs').hidden=true;setNav('Settings')};
+new MutationObserver(()=>{if(!$('settingsPanel').classList.contains('open')){$('workflowTabs').hidden=!hasFinished||!historyView.hidden;setNav(historyView.hidden?'Entry':'History')}}).observe($('settingsPanel'),{attributes:true,attributeFilter:['class']});
+$('openHistory').addEventListener('click',()=>setNav('History'));
+$('backStation').addEventListener('click',()=>setNav('Entry'));
+$('closeSettings').addEventListener('click',()=>setNav(historyView.hidden?'Entry':'History'));
+$('cancelSettings').addEventListener('click',()=>setNav(historyView.hidden?'Entry':'History'));
+$('saveSettings').addEventListener('click',()=>setNav(historyView.hidden?'Entry':'History'));
+
+document.querySelectorAll('#workflowTabs button').forEach(b=>b.onclick=()=>{if(!running&&hasFinished)setPhase(b.dataset.phase)});
+// Keep the timer as the only live extraction metric. Recorded measurements belong to After.
+$('pressure').value='50';updatePressure();setPhase('before');
+document.querySelectorAll('.side-pill').forEach(pill=>{
+ pill.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=pill.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);pill.style.transform=`translate(${Math.max(-5,Math.min(5,dx*.055))}px,${Math.max(-4,Math.min(4,dy*.09))}px)`});
+ pill.addEventListener('pointerleave',()=>{pill.style.transform='translate(0,0)'});
+});
+
+const guestSettings={...savedSettings};
+function toRow(s,owner){return {user_id:owner,shot_type:s.shotType,coffee_id:s.coffeeId,beans:s.beans.trim(),roast_date:s.roast||null,dose_g:s.dose,grind:s.grind,yield_g:s.yield,extraction_seconds:s.time,pressure_position:s.pressure,taste:s.taste,rating:s.rating,notes:s.notes,recommendations:{...dialAdvice(s,shots.find(x=>sameRecipe(x,s))),direction:s.direction},created_at:s.date}}
+function fromRow(r){return {id:r.id,shotType:r.shot_type,coffeeId:r.coffee_id,beans:r.beans,roast:r.roast_date||'',dose:Number(r.dose_g),grind:r.grind,yield:Number(r.yield_g),time:Number(r.extraction_seconds),pressure:r.pressure_position,pressureBar:r.pressure_position==null?null:Math.round(Number(r.pressure_position)*1.5)/10,taste:r.taste||'Balanced',rating:Number(r.rating||0),notes:r.notes||'',date:r.created_at,direction:r.recommendations?.direction||'lower',advice:r.recommendations?.title?r.recommendations:null}}
+function queuePreferences(){const owner=cloudUser.id,epoch=authEpoch,values={user_id:owner,machine_color:savedSettings.machine,theme:savedSettings.theme,glass_intensity:Math.round(savedSettings.glass)};prefQueue=prefQueue.catch(()=>{}).then(async()=>{if(epoch!==authEpoch)return;const {error}=await cloud.from('user_preferences').upsert(values);if(epoch===authEpoch)$('cloudStatus').textContent=error?'Appearance sync failed. Apply settings again to retry.':'Appearance synced.'}).catch(()=>{if(epoch===authEpoch)$('cloudStatus').textContent='Appearance sync failed.'})}
+function applySaved(){pending={...savedSettings};setMachine(savedSettings.machine);applyTheme(savedSettings.theme);glassVars(savedSettings.glass,root);syncSettings()}
+function clearPrivate(){setMainCoffee("","");setRoastDate("");setShotType("double");$("coffeeDialog").close();$("roasterName").value="";$("coffeeName").value="";clearInterval(tick);clearTimeout(flowDelay);running=false;releaseBrewWakeLock();stopped=false;manual=false;hasFinished=false;window.brewInputs=null;shots=[];for(const id of ['beans','roast','dose','yield','time','notes'])$(id).value='';$('grind').value='5';$('direction').value='lower';$('pressure').value='50';taste='Balanced';setRating(0);Array.from($('taste').children).forEach(b=>b.classList.toggle('selected',b.dataset.v===taste));$('passport').replaceChildren();$('passport').hidden=true;document.querySelector('.history').hidden=false;setPhase('before');updateDial();updatePressure();renderHistory()}
+async function useSession(session){const next=session?.user||null;if(cloudReady&&next?.id===cloudUser?.id)return;const epoch=++authEpoch;cloudReady=false;update();if(cloudUser||next)clearPrivate();cloudUser=next;$('googleLogin').hidden=!!next;$('logout').hidden=!next;$('logout').disabled=true;$('googleLogin').disabled=true;$('accountState').textContent=next?'Signed in as '+(next.email||'Google account'):'Guest mode';$('storageMode').textContent=next?'Private cloud journal':'Guest session · history clears on refresh';$('cloudStatus').textContent=next?'Loading your journal…':'';
+try{if(next){savedSettings={machine:'chrome',theme:'light',glass:50};applySaved();const meta=next.user_metadata||{};const [history,prefs,profile]=await Promise.all([cloud.from('shots').select('*').eq('user_id',next.id).order('created_at',{ascending:false}),cloud.from('user_preferences').select('*').eq('user_id',next.id).maybeSingle(),cloud.from('profiles').upsert({user_id:next.id,display_name:meta.full_name||meta.name||null,avatar_url:meta.avatar_url||null})]);if(epoch!==authEpoch)return;if(history.error||prefs.error||profile.error)throw Error('Cloud load failed');shots=history.data.map(fromRow);if(prefs.data){savedSettings={machine:prefs.data.machine_color,theme:prefs.data.theme,glass:prefs.data.glass_intensity};applySaved()}$('cloudStatus').textContent='Your journal is synced.'}else{try{savedSettings=JSON.parse(localStorage.getItem('crema-settings'))||guestSettings}catch(e){savedSettings={...guestSettings}}applySaved()}cloudReady=true;renderHistory();update()}catch(e){if(epoch===authEpoch){$('cloudStatus').textContent='Could not load your account. Refresh to retry; cloud saves are disabled.';cloudReady=false}}finally{if(epoch===authEpoch){$('logout').disabled=false;$('googleLogin').disabled=!cloud;update()}}}
+async function initCloud(){if(!window.supabase){cloudReady=true;$('accountState').textContent='Guest mode';$('cloudStatus').textContent='Cloud library unavailable. Guest brewing still works.';update();return}cloud=window.supabase.createClient('https://auacgxxrbnoitiovkclo.supabase.co','sb_publishable_mxPGJcGSJ3aGKIPZyDWCxg_ENjeaF-T');$('googleLogin').onclick=async()=>{if(authBusy)return;if((shots.length||running||stopped)&&!confirm('Signing in clears this guest session, including unsaved shots. Continue?'))return;authBusy=true;$('googleLogin').disabled=true;try{const {error}=await cloud.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://cremajournal.netlify.app/'}});if(error)throw error}catch(e){$('cloudStatus').textContent='Google sign-in failed. Try again.';authBusy=false;$('googleLogin').disabled=false}};$('logout').onclick=async()=>{if(saving||authBusy)return;if((running||stopped)&&!confirm('Sign out and discard the current unfinished shot?'))return;authBusy=true;$('logout').disabled=true;try{await prefQueue;const {error}=await cloud.auth.signOut();if(error)throw error}catch(e){$('cloudStatus').textContent='Sign-out failed. Try again.';$('logout').disabled=false}finally{authBusy=false}};cloud.auth.onAuthStateChange((event,session)=>{setTimeout(()=>useSession(session),0)});}
+let shotType='double',catalog=[],roasters=[];
+function setShotType(v){shotType=v; $('singleShot').setAttribute('aria-pressed',String(v==='single'));$('doubleShot').setAttribute('aria-pressed',String(v==='double'));$('dose').placeholder=v==='single'?'9':'18';}
+$('singleShot').onclick=()=>{setShotType('single');update()};$('doubleShot').onclick=()=>{setShotType('double');update()};setShotType('double');
+const norm=v=>v.trim().toLowerCase();
+function selectedCoffee(){return catalog.find(c=>norm(c.label)===norm($('beans').value))?.id||null}
+async function loadCatalog(){if(!cloud)return;const [r,c]=await Promise.all([cloud.from('roasters').select('id,name').order('name'),cloud.from('coffees').select('id,name,roaster_id').order('name')]);if(r.error||c.error)throw Error('Catalog unavailable');roasters=r.data;catalog=c.data.map(x=>({...x,label:(roasters.find(y=>y.id===x.roaster_id)?.name||'Unknown roaster')+' — '+x.name}));for(const [id,values] of [['coffeeOptions',catalog.map(x=>x.label)],['roasterOptions',roasters.map(x=>x.name)]]){$(id).replaceChildren(...values.map(v=>{const o=document.createElement('option');o.value=v;return o}))}}
+function renderCoffeeMatches(){const r=$('roasterName').value,n=$('coffeeName').value,rr=roasters.find(x=>norm(x.name)===norm(r));function fill(id,items,choose){$(id).replaceChildren(...items.slice(0,30).map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.name;b.onclick=()=>choose(x);return b}))}fill('roasterMatches',roasters.filter(x=>norm(x.name).includes(norm(r))),x=>{$('roasterName').value=x.name;$('coffeeName').value='';renderCoffeeMatches();$('coffeeName').focus()});fill('roastMatches',rr?catalog.filter(x=>x.roaster_id===rr.id&&norm(x.name).includes(norm(n))):[],x=>{$('coffeeName').value=x.name;renderCoffeeMatches()});$('saveCoffee').disabled=!r.trim()||!n.trim();}
+$('roasterName').oninput=()=>{$('coffeeName').value='';renderCoffeeMatches()};$('coffeeName').oninput=renderCoffeeMatches;
+$('addCoffee').onclick=async()=>{const d=$('coffeeDialog');$('roasterName').value=$('mainRoaster').value;$('coffeeName').value=$('mainRoast').value;$('coffeeNotice').textContent=cloudUser?'Roaster and roast name will be public.':'Sign in to save to the shared catalog. Guest selections are session-only.';d.classList.toggle('darkCoffee',savedSettings.theme==='dark');d.showModal();renderCoffeeMatches();try{await loadCatalog();renderCoffeeMatches()}catch(e){$('coffeeNotice').textContent='Catalog unavailable. Please retry.'}};$('cancelCoffee').onclick=()=>{$('coffeeDialog').close()};
+$('saveCoffee').onclick=async()=>{const r=$('roasterName').value.trim(),n=$('coffeeName').value.trim(),epoch=authEpoch;if(!r||!n)return;if(!cloudUser){setMainCoffee(r,n);$('coffeeDialog').close();$('catalogStatus').textContent='Coffee selected for guest session only.';update();return;}$('saveCoffee').disabled=true;try{await loadCatalog();if(epoch!==authEpoch)return;let rr=roasters.find(x=>norm(x.name)===norm(r));if(!rr){const res=await cloud.from('roasters').insert({name:r}).select().single();if(res.error&&res.error.code!=='23505')throw res.error;await loadCatalog();rr=roasters.find(x=>norm(x.name)===norm(r))}if(!rr||epoch!==authEpoch)throw Error('Session changed');if(!catalog.some(x=>x.roaster_id===rr.id&&norm(x.name)===norm(n))){const res=await cloud.from('coffees').insert({roaster_id:rr.id,name:n});if(res.error&&res.error.code!=='23505')throw res.error}await loadCatalog();if(epoch!==authEpoch)return;const c=catalog.find(x=>x.roaster_id===rr.id&&norm(x.name)===norm(n));if(!c)throw Error('Coffee unavailable');setMainCoffee(rr.name,c.name);$('coffeeDialog').close();$('roasterName').value='';$('coffeeName').value='';$('catalogStatus').textContent='Coffee selected.';update()}catch(e){$('coffeeNotice').textContent='Could not add coffee. Please retry.'}finally{$('saveCoffee').disabled=false}};
+
+function setRoastDate(v){$('roast').value=v||'';const show=!!v;$('roastDateWrap').hidden=!show;$('toggleRoastDate').textContent=show?'Remove roast date':'+ Add roast date';$('toggleRoastDate').setAttribute('aria-expanded',String(show))}
+$('toggleRoastDate').onclick=()=>{if(!$('roastDateWrap').hidden){setRoastDate('')}else{$('roastDateWrap').hidden=false;$('toggleRoastDate').textContent='Remove roast date';$('toggleRoastDate').setAttribute('aria-expanded','true');$('roast').focus()}update()};
+function setMainCoffee(r,n,legacy=''){$('mainRoaster').value=r;$('mainRoast').value=n;$('mainRoast').disabled=!r;$('beans').value=legacy||(r&&n?r+' — '+n:'');$('mainRoasterMatches').replaceChildren();$('mainRoastMatches').replaceChildren();}
+function restoreCoffee(s){const c=catalog.find(x=>x.id===s.coffeeId);if(c){setMainCoffee(roasters.find(r=>r.id===c.roaster_id)?.name||'',c.name,s.beans)}else{setMainCoffee('', '',s.beans);$('mainRoast').value=s.beans;$('mainRoast').disabled=false;$('catalogStatus').textContent='Previous coffee name retained. Select a roaster to change it.'}}
+function mainMatches(id,items,choose){$(id).replaceChildren(...items.slice(0,30).map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.name;b.onclick=()=>choose(x);return b}))}
+function mainRoasts(){const r=roasters.find(x=>norm(x.name)===norm($('mainRoaster').value));mainMatches('mainRoastMatches',r?catalog.filter(x=>x.roaster_id===r.id&&norm(x.name).includes(norm($('mainRoast').value))):[],c=>{setMainCoffee(r.name,c.name);update()})}
+$('mainRoaster').oninput=()=>{const r=$('mainRoaster').value;$('mainRoast').value='';$('mainRoast').disabled=true;$('beans').value='';$('mainRoastMatches').replaceChildren();mainMatches('mainRoasterMatches',roasters.filter(x=>norm(x.name).includes(norm(r))),x=>{setMainCoffee(x.name,'');$('mainRoast').focus();mainRoasts();update()});update()};
+$('mainRoaster').onfocus=()=>{mainMatches('mainRoasterMatches',roasters.filter(x=>norm(x.name).includes(norm($('mainRoaster').value))),x=>{setMainCoffee(x.name,'');$('mainRoast').focus();mainRoasts();update()})};
+$('mainRoast').onfocus=mainRoasts;$('mainRoast').oninput=()=>{$('beans').value='';mainRoasts();update()};
+document.addEventListener('click',e=>{if(!$('coffeePicker').contains(e.target)){$('mainRoasterMatches').replaceChildren();$('mainRoastMatches').replaceChildren()}});
+
+initCloud().then(()=>loadCatalog()).catch(()=>{cloudReady=true;$('accountState').textContent='Guest mode';$('cloudStatus').textContent='Cloud initialization failed.';update()});
+</script>
+</body>
+</html>
