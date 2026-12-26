@@ -1,20 +1,24 @@
-name: Crema checks
+name: Crema
 on:
   push:
-    branches: [development]
+    branches: [development, main]
   pull_request:
-    branches: [main, development]
+    branches: [development, main]
 permissions:
   contents: read
 jobs:
-  browser:
-    runs-on: ubuntu-latest
+  check:
+    name: Crema checks
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
+      - run: npm run build
       - run: npm test
