@@ -128,9 +128,9 @@ main{min-width:0}.history-grid{grid-template-columns:repeat(auto-fill,minmax(min
 #beforeInputs .label{font-size:12px;margin-bottom:4px}#beforeInputs .field{min-height:40px;padding:6px;font-size:16px;margin:0}#beforeInputs .dial{display:none}#beforeInputs .grindvalue{font-size:20px}#beforeInputs .rangeends{margin:0}#beforeInputs #direction{font-size:12px;min-height:30px}#beforeInputs .dialrow{gap:0}#brew{min-height:44px}.side-pill{min-height:46px}
 }
 #coffeePicker{grid-column:1;grid-row:2;min-width:0}#coffeePicker input{width:100%;min-width:0}#coffeeForm{display:grid;gap:6px;margin-top:8px}#coffeeForm[hidden]{display:none}#catalogStatus{font-size:12px;margin-top:4px}.shotToggle{display:flex;gap:4px;margin:8px 0 12px}.shotToggle button{flex:1;border-radius:24px;padding:9px;border:1px solid currentColor;background:transparent;color:inherit}.shotToggle button[aria-pressed=true]{background:#79543d;color:white}#addCoffee,#saveCoffee,#cancelCoffee{font:inherit;font-size:12px;padding:6px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit}#coffeeDialog{width:min(440px,calc(100% - 32px));max-height:85dvh;overflow:auto;box-sizing:border-box;border:1px solid #aa968555;border-radius:24px;padding:22px;background:#faf5ee;color:#382b24;box-shadow:0 20px 80px #0005}#coffeeDialog::backdrop{background:#21160f66;backdrop-filter:blur(5px)}#coffeeDialog .field{width:100%;box-sizing:border-box}#coffeeForm{margin:0;gap:8px}#coffeeForm h2,#coffeeForm p{margin:0}#coffeeForm label{font-weight:600;font-size:13px}.coffeeHint,#coffeeNotice{font-size:13px}.coffeeMatches{display:grid;max-height:145px;overflow:auto;gap:2px}.coffeeMatches:empty{display:none}.coffeeMatches button{text-align:left;padding:9px 12px;border:0;border-radius:8px;background:#98765818;color:inherit;cursor:pointer}.coffeeMatches button:hover,.coffeeMatches button:focus-visible{background:#98765840}.coffeeActions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}#coffeeDialog.darkCoffee{background:#392b24;color:#fff4e7}#beforeInputs>.card:first-child{grid-template-columns:1fr!important}#coffeePicker{grid-column:1/-1;grid-row:auto;display:grid;gap:6px}#coffeePicker label{font-size:12px}#coffeePicker .coffeeMatches:empty{display:none}.coffeeActions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.coffeeActions button{background:transparent;color:inherit;border:0;padding:6px 0;cursor:pointer}#roastDateWrap[hidden]{display:none}#roastDateWrap #roast{width:100%}#coffeePicker .coffeeMatches button{color:inherit;background:transparent;border:1px solid #8885;border-radius:8px;padding:8px;text-align:left}#coffeePicker .coffeeMatches{display:grid;gap:4px;max-height:145px;overflow:auto}</style>
-</head>
+<style>#accountView{max-width:760px;margin:auto;display:grid;gap:16px}#accountView[hidden],#profileEdit[hidden],#legacyGrind[hidden]{display:none!important}.accountHead{display:flex;justify-content:space-between;align-items:center;gap:12px}.profileAvatar{width:72px;height:72px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:white;font-size:32px;margin:12px 0}#accountView .card{padding:20px}#profileStats{display:flex;gap:20px;margin:16px 0}#ownedList>div{padding:12px 0;border-bottom:1px solid #8884}#equipmentDialog{max-width:440px;width:calc(100% - 32px);max-height:85dvh;overflow:auto;border:0;border-radius:24px;padding:24px;background:var(--panel,#f7eee4);color:var(--ink)}#equipmentDialog::backdrop{background:#0007;backdrop-filter:blur(5px)}#equipmentDialog label,#shotEquipment label,#profileEdit label{display:block;margin:10px 0}#equipmentDialog .field,#shotEquipment .field,#profileEdit .field{width:100%}#shotTools label{display:block}#accountView button{margin:4px}html[data-theme=dark] #equipmentDialog{background:#392c25;color:#fff}</style></head>
 <body>
-<div aria-label="Crema" class="side-brand">crema<span>.</span></div><aside aria-label="Main navigation" class="side-nav glass"><nav class="side-links"><button aria-current="page" class="side-pill active" id="navEntry" type="button"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg> Entry</button><button class="side-pill" id="navHistory" type="button"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> History</button><button class="side-pill" id="navSettings" type="button"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M10 3h4l.7 2.5 2 .9 2.3-1.2 2 3.5-1.8 1.8v2.4l1.8 1.8-2 3.5-2.3-1.2-2 .9L14 21h-4l-.7-2.5-2-.9L5 18.8l-2-3.5 1.8-1.8v-2.4L3 9.3l2-3.5 2.3 1.2 2-.9Z"></path><circle cx="12" cy="12" r="3"></circle></svg> Settings</button></nav><div class="side-caption">Your daily espresso journal</div></aside>
+<div aria-label="Crema" class="side-brand">crema<span>.</span></div><aside aria-label="Main navigation" class="side-nav glass"><nav class="side-links"><button aria-current="page" class="side-pill active" id="navEntry" type="button"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg> Entry</button><button class="side-pill" id="navHistory" type="button"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> History</button><button class="side-pill" id="navSettings" type="button"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg> Account</button></nav><div class="side-caption">Your daily espresso journal</div></aside>
 <main>
 <header class="top"><div class="topright"><span class="session">● Session only</span><button hidden="" id="openSettings">Settings</button></div></header>
 <nav aria-label="Shot stages" class="workflow-tabs" hidden="" id="workflowTabs"><button aria-pressed="true" data-phase="before" type="button">Before</button><button aria-pressed="false" data-phase="brewing" type="button">Brewing</button><button aria-pressed="false" data-phase="after" type="button">After</button></nav>
@@ -173,7 +173,7 @@ main{min-width:0}.history-grid{grid-template-columns:repeat(auto-fill,minmax(min
 <path class="pour" d="M160 120V150" fill="none" stroke="#986039" stroke-linecap="round" stroke-width="3"></path>
 </svg>
 </div>
-<section class="workflow-panel" id="beforePanel"><h2>Prepare your coffee</h2><div class="shotToggle" role="group" aria-label="Shot type"><button type="button" id="singleShot" aria-pressed="false">Single</button><button type="button" id="doubleShot" aria-pressed="true">Double</button></div><div class="stack" id="beforeInputs"><div class="glass card" data-badge="1" tabindex="0"><div class="label"><span class="num">1</span> Beans</div><div id="coffeePicker"><label for="mainRoaster">Roaster</label><input class="field" id="mainRoaster" placeholder="Search roasters" autocomplete="off"/><div id="mainRoasterMatches" class="coffeeMatches"></div><label for="mainRoast">Roast name</label><input class="field" id="mainRoast" placeholder="Select a roaster first" autocomplete="off" disabled/><div id="mainRoastMatches" class="coffeeMatches"></div><input id="beans" type="hidden"/><datalist id="coffeeOptions"></datalist><div class="coffeeActions"><button type="button" id="addCoffee">+ Add coffee</button><button type="button" id="toggleRoastDate" aria-expanded="false">+ Add roast date</button></div><div id="roastDateWrap" hidden><label for="roast">Roast date (optional)</label><input class="field" id="roast" type="date"/></div><div id="catalogStatus" role="status"></div></div></div><div class="glass card" data-badge="2" tabindex="0"><div class="label"><span class="num">2</span> Dose <span class="unit">g</span></div><input aria-label="Dose in grams" class="field bigfield" id="dose" max="100" min="0.1" placeholder="—" step="0.1" type="number"/></div><div class="glass card" data-badge="3" tabindex="0"><div class="label"><span class="num">3</span> Grind setting</div><div class="dialrow"><div class="dial" id="dial"></div><div style="flex:1"><span class="grindvalue" id="grindval">5</span><input aria-label="Grind setting" id="grind" max="16" min="1" type="range" value="5"/></div></div><div class="rangeends"><span>1</span><span>16</span></div><select aria-label="Finer direction" class="field" id="direction"><option value="lower">Lower = finer</option><option value="higher">Higher = finer</option></select></div></div></section><div hidden="" id="brewingTimer">00:00.0</div><button class="primary brew" id="brew">▶ Start brew</button><div aria-live="polite" class="status" id="brewstatus">Ready to pull a shot</div>
+<section class="workflow-panel" id="beforePanel"><h2>Prepare your coffee</h2><div class="shotToggle" role="group" aria-label="Shot type"><button type="button" id="singleShot" aria-pressed="false">Single</button><button type="button" id="doubleShot" aria-pressed="true">Double</button></div><div class="stack" id="beforeInputs"><div class="glass card" data-badge="1" tabindex="0"><div class="label"><span class="num">1</span> Beans</div><div id="coffeePicker"><label for="mainRoaster">Roaster</label><input class="field" id="mainRoaster" placeholder="Search roasters" autocomplete="off"/><div id="mainRoasterMatches" class="coffeeMatches"></div><label for="mainRoast">Roast name</label><input class="field" id="mainRoast" placeholder="Select a roaster first" autocomplete="off" disabled/><div id="mainRoastMatches" class="coffeeMatches"></div><input id="beans" type="hidden"/><datalist id="coffeeOptions"></datalist><div class="coffeeActions"><button type="button" id="addCoffee">+ Add coffee</button><button type="button" id="toggleRoastDate" aria-expanded="false">+ Add roast date</button></div><div id="roastDateWrap" hidden><label for="roast">Roast date (optional)</label><input class="field" id="roast" type="date"/></div><div id="catalogStatus" role="status"></div></div></div><div class="glass card" data-badge="2" tabindex="0"><div class="label"><span class="num">2</span> Dose <span class="unit">g</span></div><input aria-label="Dose in grams" class="field bigfield" id="dose" max="100" min="0.1" placeholder="—" step="0.1" type="number"/></div><div class="glass card" data-badge="3" tabindex="0"><div class="label"><span class="num">3</span> Grind setting</div><div id="legacyGrind"><div class="dialrow"><div class="dial" id="dial"></div><div style="flex:1"><span class="grindvalue" id="grindval">5</span><input aria-label="Grind setting" id="grind" max="16" min="1" type="range" value="5"/></div></div><div class="rangeends"><span>1</span><span>16</span></div><select aria-label="Finer direction" class="field" id="direction"><option value="lower">Lower = finer</option><option value="higher">Higher = finer</option></select></div><label>Grind setting (optional)<input class="field" id="freeGrind" maxlength="80" placeholder="e.g. 2.4, 15 clicks"></label></div></div></section><div hidden="" id="brewingTimer">00:00.0</div><button class="primary brew" id="brew">▶ Start brew</button><div aria-live="polite" class="status" id="brewstatus">Ready to pull a shot</div>
 </div>
 
 </section>
@@ -187,14 +187,14 @@ main{min-width:0}.history-grid{grid-template-columns:repeat(auto-fill,minmax(min
 <input aria-label="Internal pressure gauge position" class="pressure-range" id="pressure" max="100" min="0" type="range" value="50"/><div class="pressure-entry"><input id="pressureBar" type="hidden"/><p class="gauge-help">Drag the needle to match where your machine gauge sat during the pull.</p></div><div class="pressure-label" id="pressurelabel">Espresso range</div></div><div class="glass card" data-badge="5" tabindex="0"><div class="label"><span class="num">5</span> Shot time <span class="unit">s</span></div><input aria-label="Shot time in seconds" class="field bigfield" id="time" min="0" placeholder="—" step="0.1" type="number"/></div></div>
 <section class="glass result"><div><div class="eyebrow">Result ratio</div><div class="ratio"><strong id="ratio">1 : —</strong><span class="pill" id="ratiostatus">Awaiting shot</span></div><p class="aim">A 1:2 ratio is a useful starting point; taste determines the next adjustment.</p></div>
 <div class="recommend" hidden="" id="recommend"><div><div class="eyebrow">Next shot</div><h2 id="nexttitle"></h2><p id="nextdetail"></p></div><button class="primary" id="apply">Apply to inputs</button></div></section>
-<section class="feedback">
+<section class="glass card" id="shotEquipment"><h3>Equipment used (optional)</h3><label>Machine<select class="field" id="shotMachine"></select></label><label>Grinder<select class="field" id="shotGrinder"></select></label><div id="shotTools"></div><label><input type="checkbox" id="pressureKnown"> Record observed pressure (illustrative gauge position)</label></section><section class="feedback">
 <div class="glass"><h3>Taste</h3><div class="choices" id="taste"><button data-v="Sour">Sour</button><button class="selected" data-v="Balanced">Balanced</button><button data-v="Bitter">Bitter</button></div></div>
 <div class="glass"><h3>Rating</h3><div aria-label="Shot rating" class="stars" id="stars"></div></div>
 <div class="glass notes"><h3>Notes</h3><textarea aria-label="Tasting notes" class="field" id="notes" placeholder="Body, sweetness, finish…"></textarea></div>
 </section>
 <div class="actions"><span class="message" id="message" role="status"></span><button class="primary" id="save">Save shot</button></div>
 </section></div><div class="history-view" hidden="" id="historyView"><section class="glass history"><div class="historyhead"><h2>History</h2><span class="pill" id="count">0 shots</span></div><div id="history"><p class="empty">Saved shots will appear here for this session.</p></div></section>
-<div class="glass passport" hidden="" id="passport"></div></div><div class="foot">Crema · <span id="storageMode">Guest session · history clears on refresh</span></div>
+<div class="glass passport" hidden="" id="passport"></div></div><section id="accountView" hidden><div class="glass card"><div class="accountHead"><h2>Account</h2><button id="accountGear" aria-label="Settings">⚙</button></div><div class="profileAvatar" id="profileAvatar">◎</div><h2 id="profileTitle">Guest</h2><p id="profileHandle"></p><p id="profileBio"></p><div id="profileStats"></div><button id="editProfile">Edit profile</button><button id="accountAuth">Sign in / account settings</button><div id="profileEdit" hidden><label>Display name<input class="field" id="displayName" maxlength="80"></label><label>Username<input class="field" id="username" maxlength="30"></label><label>Bio<textarea class="field" id="bio" maxlength="240"></textarea></label><button id="saveProfile" class="primary">Save profile</button></div><p id="profileStatus" role="status"></p></div><div class="glass card"><div class="accountHead"><h2>My setup</h2><button id="addEquipment">+ Add equipment</button></div><div id="ownedList"></div><p id="equipmentStatus" role="status"></p></div><button id="myHistory" class="primary">My shot history</button></section><div class="foot">Crema · <span id="storageMode">Guest session · history clears on refresh</span></div>
 </main>
 <div aria-labelledby="settingsTitle" aria-modal="true" class="settings-panel" id="settingsPanel" role="dialog">
 <section class="glass settings-sheet">
@@ -217,7 +217,7 @@ main{min-width:0}.history-grid{grid-template-columns:repeat(auto-fill,minmax(min
 </section>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<dialog id="coffeeDialog" aria-labelledby="coffeeTitle"><div id="coffeeForm"><h2 id="coffeeTitle">Add coffee</h2><p class="coffeeHint">Choose an existing coffee or add a new one.</p><label for="roasterName">Roaster</label><input class="field" id="roasterName" placeholder="Search or enter roaster" maxlength="120" autocomplete="off"/><div id="roasterMatches" class="coffeeMatches"></div><label for="coffeeName">Roast name</label><input class="field" id="coffeeName" placeholder="Search or enter roast" maxlength="120" autocomplete="off"/><div id="roastMatches" class="coffeeMatches"></div><datalist id="roasterOptions"></datalist><p id="coffeeNotice" role="status"></p><div class="coffeeActions"><button type="button" id="cancelCoffee">Cancel</button><button class="primary" type="button" id="saveCoffee">Add and select</button></div></div></dialog><script>
+<dialog id="coffeeDialog" aria-labelledby="coffeeTitle"><div id="coffeeForm"><h2 id="coffeeTitle">Add coffee</h2><p class="coffeeHint">Choose an existing coffee or add a new one.</p><label for="roasterName">Roaster</label><input class="field" id="roasterName" placeholder="Search or enter roaster" maxlength="120" autocomplete="off"/><div id="roasterMatches" class="coffeeMatches"></div><label for="coffeeName">Roast name</label><input class="field" id="coffeeName" placeholder="Search or enter roast" maxlength="120" autocomplete="off"/><div id="roastMatches" class="coffeeMatches"></div><datalist id="roasterOptions"></datalist><p id="coffeeNotice" role="status"></p><div class="coffeeActions"><button type="button" id="cancelCoffee">Cancel</button><button class="primary" type="button" id="saveCoffee">Add and select</button></div></div></dialog><dialog id="equipmentDialog"><h2>Add equipment</h2><label>Environment<select class="field" id="eqEnv"><option>Home</option><option>Commercial</option></select></label><label>Type<select class="field" id="eqType"><option>Machine</option><option>Grinder</option><option>Accessory</option></select></label><label>Brand<input class="field" id="eqBrand" autocomplete="off" placeholder="Search or enter brand" maxlength="100" aria-controls="eqBrands"></label><div class="coffeeMatches" id="eqBrands"></div><label>Model<input class="field" id="eqModel" autocomplete="off" maxlength="100" aria-controls="eqModels" disabled></label><div class="coffeeMatches" id="eqModels"></div><label>Nickname<input class="field" id="eqNick" maxlength="80"></label><label><input type="checkbox" id="eqPrimary"> Primary for this equipment type</label><p id="eqNotice" role="status"></p><button id="eqCancel">Cancel</button><button id="eqSave" class="primary">Add to my setup</button></dialog><script>
 const $=id=>document.getElementById(id);
 let brewWakeLock=null;
 async function requestBrewWakeLock(){if(!running||!navigator.wakeLock||document.visibilityState!=="visible")return;try{const lock=await navigator.wakeLock.request("screen");if(!running){await lock.release();return}brewWakeLock=lock}catch(e){}}
@@ -233,7 +233,7 @@ const round=n=>Math.round(n*10)/10;
 function pressureZone(){let p=num("pressure");return p<32?"Under":p>68?"Over":"Espresso"}
 function updatePressure(){let p=num("pressure");$("needle").setAttribute("transform","rotate("+(-70+1.4*p)+" 90 77)");const zone=pressureZone();$("pressurelabel").textContent=zone==="Espresso"?"Espresso range":zone+" range";$("pressureDial").setAttribute("aria-valuenow",p);$("pressureDial").setAttribute("aria-valuetext",zone+" range");$("pressureBar").value=(p/100*15).toFixed(1);update()}
 function updateDial(){let g=num("grind");$("grindval").textContent=g;$("dial").style.setProperty("--angle",(-135+(g-1)*270/15)+"deg")}
-function sameRecipe(x,s){return !!s.shotType&&x.shotType===s.shotType&&(s.coffeeId?x.coffeeId===s.coffeeId:x.beans===s.beans)}
+function sameRecipe(x,s){return equipmentKey(x)===equipmentKey(s)&& !!s.shotType&&x.shotType===s.shotType&&(s.coffeeId?x.coffeeId===s.coffeeId:x.beans===s.beans)}
 function dialAdvice(s,prior){
  const d=Number(s.dose),y=Number(s.yield),t=Number(s.time),p=Number(s.pressureBar??s.pressure),ratio=d>0?y/d:0;
  const observations=[];if(s.shotType){const single=s.shotType==='single';observations.push(`${single?"Single":"Double"} basket: use its rated capacity; a 1:2 ratio is a starting point, not a rule.`);if(d<(single?7:16)||d>(single?10:20))observations.push("Dose is outside a common starting range for this basket; check basket capacity before adjusting grind.");}if(d>0&&y>0)observations.push(`Your ${d} g dose and ${y} g yield give a 1:${ratio.toFixed(2)} brew ratio.`);
@@ -243,19 +243,19 @@ function dialAdvice(s,prior){
  if(taste==='sour'){
   if(t>33 || (s.pressureBar!=null&&p>11)){title='Check for uneven extraction';action='Sourness alongside a slow pull or unusually high pressure can suggest uneven flow. Check puck preparation and distribution before grinding finer.'}
   else if(ratio<1.8){title='Try a slightly longer yield';action=`Keep your ${d} g dose and grind, and try about ${(d*2).toFixed(1)} g out. Change only the yield target.`}
-  else{title='Try a slightly finer grind';action='Keep dose and target yield steady. Move one small grind step finer and compare flavor and flow.'}
+  else{title='Try a slightly finer grind';action=grindChange(s,'finer')}
  }else if(taste==='bitter'){
   if(ratio>2.3){title='Try a shorter yield';action=`Keep dose and grind steady, and stop closer to ${(d*2).toFixed(1)} g out.`}
-  else if(t>33){title='Try a slightly coarser grind';action='Keep dose and target yield unchanged and move one small grind step coarser.'}
+  else if(t>33){title='Try a slightly coarser grind';action=grindChange(s,'coarser')}
   else{title='Reduce extraction slightly';action='Try a slightly shorter yield while keeping dose and grind consistent; taste again.'}
  }else if(taste==='balanced'){
   if(s.pressureBar!=null&&(p>11||p<5)){title='Balanced flavor — verify pressure';action='Taste is the strongest signal. Keep the recipe, but check whether the unusual observed pressure repeats on your machine.'}
  }else{title='Add tasting feedback';action='Select Sour, Balanced, or Bitter to get a more targeted next-shot recommendation.'}
- if(prior&&sameRecipe(prior,s)){observations.push(`Previous shot with these beans: ${prior.time} s, ${prior.yield} g out at grind ${prior.grind}. Compare taste before changing more than one variable.`)}
+ if(prior&&sameRecipe(prior,s)){observations.push(`Previous shot with these beans: ${prior.time} s, ${prior.yield} g out at grind ${prior.grindText||prior.grind||"not recorded"}. Compare taste before changing more than one variable.`)}
  if(s.roast){const age=Math.round((new Date(s.date||Date.now())-new Date(s.roast))/86400000);if(Number.isFinite(age)&&age>=0)observations.push(`Beans were approximately ${age} days past roast when recorded; freshness can affect flow and flavor.`)}
  return {title,action,observations};
 }
-function recommend(){let s={shotType:window.brewInputs?.shotType??shotType,coffeeId:window.brewInputs?.coffeeId??selectedCoffee(),dose:window.brewInputs?.dose??num('dose'),yield:num('yield'),time:num('time'),pressureBar:valid('pressureBar')?num('pressureBar'):null,grind:window.brewInputs?.grind??num('grind'),taste,beans:window.brewInputs?.beans??$('beans').value,roast:$('roast').value};let a=dialAdvice(s,shots.find(x=>sameRecipe(x,s)));return {title:a.title,detail:a.action,type:'none'};}
+function recommend(){let s={shotType:window.brewInputs?.shotType??shotType,coffeeId:window.brewInputs?.coffeeId??selectedCoffee(),dose:window.brewInputs?.dose??num('dose'),yield:num('yield'),time:num('time'),pressureBar:$("pressureKnown").checked&&valid('pressureBar')?num('pressureBar'):null,grind:window.brewInputs?.grind??num('grind'),taste,beans:window.brewInputs?.beans??$('beans').value,roast:$('roast').value};Object.assign(s,shotExtras());let a=dialAdvice(s,shots.find(x=>sameRecipe(x,s)));return {title:a.title,detail:a.action,type:'none'};}
 
 function update(){
  let complete=(stopped||manual)&&!running&&(window.brewInputs?.dose>0||valid("dose"))&&valid("time")&&valid("yield");
@@ -306,10 +306,10 @@ function setPressureFromPointer(e){const rect=pressureDial.getBoundingClientRect
 pressureDial.addEventListener("pointerdown",e=>{pressureDial.setPointerCapture(e.pointerId);setPressureFromPointer(e)});
 pressureDial.addEventListener("pointermove",e=>{if(pressureDial.hasPointerCapture(e.pointerId))setPressureFromPointer(e)});
 pressureDial.addEventListener("keydown",e=>{let step=e.shiftKey?10:2;if(["ArrowRight","ArrowUp","ArrowLeft","ArrowDown","Home","End"].includes(e.key)){e.preventDefault();$("pressure").value=e.key==="Home"?0:e.key==="End"?100:Math.max(0,Math.min(100,num("pressure")+(["ArrowRight","ArrowUp"].includes(e.key)?step:-step)));updatePressure()}});
-["beans","dose","time","yield","direction"].forEach(id=>$(id).addEventListener("input",()=>{applied=false;if((id==="time"||id==="yield")&&!running){manual=true;window.brewInputs=null}update()}));
+["beans","dose","time","yield","direction"].forEach(id=>$(id).addEventListener("input",()=>{applied=false;if((id==="time"||id==="yield")&&!running){manual=true;if(!stopped)window.brewInputs=null}update()}));
 $("brew").onclick=()=>{
  if(!running){if(!valid("dose")||!$("beans").value.trim()){$("brewstatus").textContent="Enter beans and a positive dose first.";return}
- window.brewInputs={shotType,coffeeId:selectedCoffee(),beans:$("beans").value,roast:$("roast").value,dose:num("dose"),grind:num("grind"),direction:$("direction").value};
+ window.brewInputs={shotType,coffeeId:selectedCoffee(),beans:$("beans").value,roast:$("roast").value,dose:num("dose"),grind:num("grind"),grindText:$("freeGrind").value.trim(),direction:$("direction").value};
  manual=false;art.classList.remove("settled","pulling");$("yield").value="";
  flowDelay=setTimeout(()=>{if(running)art.classList.add("pulling")},1800);
  running=true;requestBrewWakeLock();stopped=false;applied=false;start=performance.now();setPhase("brewing");$("time").value="0.0";$("time").readOnly=true;$("brew").textContent="■ Finish Brewing";$("brewstatus").textContent="Brew in progress";$("message").textContent="";tick=setInterval(()=>{const sec=(performance.now()-start)/1000;$("time").value=sec.toFixed(1);$("brewingTimer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+(sec%60).toFixed(1).padStart(4,"0");},80);
@@ -327,8 +327,8 @@ $("save").onclick=async()=>{
  // Preserve the brewed inputs if a recommendation was applied before saving.
  let snap=window.brewInputs||{};
  let shot={shotType:snap.shotType??shotType,coffeeId:snap.coffeeId??selectedCoffee(),beans:snap.beans??$("beans").value,roast:snap.roast??$("roast").value,dose:snap.dose??num("dose"),grind:snap.grind??num("grind"),direction:snap.direction??$("direction").value,pressure:num("pressure"),pressureBar:valid("pressureBar")?num("pressureBar"):null,date:new Date().toISOString(),time:num("time"),yield:num("yield"),taste,rating,notes:$("notes").value};
- if(cloudUser){saving=true;update();const owner=cloudUser.id,epoch=authEpoch;try{const {data,error}=await cloud.from("shots").insert(toRow(shot,owner)).select().single();if(error)throw error;if(epoch!==authEpoch)return;shot=fromRow(data)}catch(e){if(epoch===authEpoch)$("message").textContent="Cloud save failed. Your shot is still here; retry Save shot.";return}finally{saving=false;update()}}
- shots.unshift(shot);renderHistory();setPhase("before");$("message").textContent="Shot saved to this session.";stopped=false;manual=false;art.classList.remove("settled","pulling");$("yield").value="";$("time").value="";$("notes").value="";setRating(0);taste="Balanced";Array.from($("taste").children).forEach(b=>b.classList.toggle("selected",b.dataset.v===taste));$("brewstatus").textContent=cloudUser?"Shot saved to your account":"Shot saved for this session";window.brewInputs=null;update();
+ Object.assign(shot,shotExtras());if(!$("pressureKnown").checked){shot.pressure=null;shot.pressureBar=null;}if(cloudUser){saving=true;update();const owner=cloudUser.id,epoch=authEpoch;try{const {data,error}=await cloud.from("shots").insert(toRow(shot,owner)).select().single();if(error)throw error;if(epoch!==authEpoch)return;shot=fromRow(data)}catch(e){if(epoch===authEpoch)$("message").textContent="Cloud save failed. Your shot is still here; retry Save shot.";return}finally{if(epoch===authEpoch){saving=false;update()}}}
+ shots.unshift(shot);$("pressureKnown").checked=false;renderHistory();setPhase("before");$("message").textContent="Shot saved to this session.";stopped=false;manual=false;art.classList.remove("settled","pulling");$("yield").value="";$("time").value="";$("notes").value="";setRating(0);taste="Balanced";Array.from($("taste").children).forEach(b=>b.classList.toggle("selected",b.dataset.v===taste));$("brewstatus").textContent=cloudUser?"Shot saved to your account":"Shot saved for this session";window.brewInputs=null;update();
 };
 function renderHistory(){
  $('count').textContent=shots.length+' shot'+(shots.length===1?'':'s');$('history').replaceChildren();$('history').className='history-grid';
@@ -338,17 +338,17 @@ function renderHistory(){
  const name=document.createElement('div');name.className='snapshot-title';name.textContent=s.beans||'Unnamed coffee';
  const metrics=document.createElement('div');metrics.className='snapshot-metrics';[['DOSE',s.dose+' g'],['YIELD',s.yield+' g'],['TIME',s.time+' s']].forEach(([label,value])=>{const d=document.createElement('div'),sm=document.createElement('small'),strong=document.createElement('strong');sm.textContent=label;strong.textContent=value;d.append(sm,strong);metrics.append(d)});
  const foot=document.createElement('div');foot.className='snapshot-bottom';foot.textContent=(s.shotType?s.shotType+' · ':'')+s.taste+' · 1:'+ratio+' · '+(s.pressureBar==null?'Pressure not recorded':s.pressureBar+' bar')+'  ›';
- b.append(title,name,metrics,foot);b.onclick=()=>openPassport(i);$('history').append(b)})
+ b.append(title,name,metrics);if(s.equipment?.length){const gear=document.createElement('div');gear.textContent=s.equipment.map(e=>e.brand+' '+e.model).join(' · ');gear.style.overflowWrap='anywhere';b.append(gear)}b.append(foot);b.onclick=()=>openPassport(i);$('history').append(b)})
 }
 function openPassport(i){const s=shots[i];if(!s)return;const p=$('passport');p.replaceChildren();$('history').parentElement.hidden=true;p.hidden=false;
  const back=document.createElement('button');back.className='back-link';back.textContent='← All shots';back.onclick=()=>{p.hidden=true;$('history').parentElement.hidden=false};p.append(back);
  const label=document.createElement('div');label.className='eyebrow';label.textContent='CREMA / ESPRESSO PASSPORT';p.append(label);
  const heading=document.createElement('h2');heading.textContent=s.beans||'Unnamed coffee';p.append(heading);
  const meta=document.createElement('p');meta.className='intro';meta.textContent=(s.date?new Date(s.date).toLocaleString():'Session shot')+' · '+s.taste+(s.rating?' · '+s.rating+'/5 stars':'');p.append(meta);
- const grid=document.createElement('div');grid.className='passport-grid';[['Shot type',s.shotType||'Not recorded'],['Dose',s.dose+' g'],['Yield',s.yield+' g'],['Brew ratio','1:'+(s.yield/s.dose).toFixed(2)],['Time',s.time+' s'],['Grind',s.grind+' / 16'],['Pressure',s.pressureBar==null?'Not recorded':s.pressureBar+' bar'],['Roast date',s.roast||'Not recorded'],['Taste',s.taste],['Rating',s.rating?s.rating+'/5':'Not rated']].forEach(([k,v])=>{const cell=document.createElement('div');cell.className='passport-stat';const small=document.createElement('small'),strong=document.createElement('strong');small.textContent=k;strong.textContent=v;cell.append(small,strong);grid.append(cell)});p.append(grid);
+ const grid=document.createElement('div');grid.className='passport-grid';[['Shot type',s.shotType||'Not recorded'],['Dose',s.dose+' g'],['Yield',s.yield+' g'],['Brew ratio','1:'+(s.yield/s.dose).toFixed(2)],['Time',s.time+' s'],['Grind',s.grindText??(s.grind==null?'Not recorded':String(s.grind))],['Equipment',(s.equipment||[]).map(e=>e.brand+' '+e.model).join(', ')||'Not recorded'],['Pressure',s.pressureBar==null?'Not recorded':s.pressureBar+' bar'],['Roast date',s.roast||'Not recorded'],['Taste',s.taste],['Rating',s.rating?s.rating+'/5':'Not rated']].forEach(([k,v])=>{const cell=document.createElement('div');cell.className='passport-stat';const small=document.createElement('small'),strong=document.createElement('strong');small.textContent=k;strong.textContent=v;cell.append(small,strong);grid.append(cell)});p.append(grid);
  if(s.notes){const notes=document.createElement('div');notes.className='passport-notes';notes.textContent='Tasting notes · '+s.notes;p.append(notes)}
  const a=s.advice||dialAdvice(s,shots.slice(i+1).find(x=>sameRecipe(x,s)));const box=document.createElement('div');box.className='passport-advice';const h=document.createElement('h3');h.textContent='✦ Dial-in recommendation: '+a.title;const para=document.createElement('p');para.textContent=a.action;box.append(h,para);a.observations.forEach(v=>{const line=document.createElement('p');line.style.marginTop='8px';line.style.fontSize='13px';line.textContent='• '+v;box.append(line)});p.append(box);
- const load=document.createElement('button');load.className='primary';load.style.marginTop='15px';load.textContent='Use these settings for next shot';load.onclick=()=>{if(running)return;restoreCoffee(s);setShotType(s.shotType||'double');setRoastDate(s.roast);$('dose').value=s.dose;$('grind').value=s.grind;$('direction').value=s.direction;updateDial();setPhase('before');showStation();update()};p.append(load);if(cloudUser&&s.id){const del=document.createElement('button');del.textContent='Delete shot';del.style.margin='15px 8px';del.onclick=async()=>{if(!confirm('Permanently delete this shot?'))return;const epoch=authEpoch;del.disabled=true;try{const {error}=await cloud.from('shots').delete().eq('id',s.id).eq('user_id',cloudUser.id);if(error)throw error;if(epoch!==authEpoch)return;shots=shots.filter(x=>x.id!==s.id);showHistory()}catch(e){if(epoch===authEpoch){del.disabled=false;alert('Could not delete shot. Try again.')}}};p.append(del)}
+ const load=document.createElement('button');load.className='primary';load.style.marginTop='15px';load.textContent='Use these settings for next shot';load.onclick=()=>{if(running)return;restoreCoffee(s);setShotType(s.shotType||'double');setRoastDate(s.roast);$('dose').value=s.dose;$('grind').value=s.grind||5;$('freeGrind').value=s.grindText||s.grind||'';restoreEquipment(s);$('pressureKnown').checked=false;$('direction').value=s.direction;updateDial();setPhase('before');showStation();update()};p.append(load);if(cloudUser&&s.id){const del=document.createElement('button');del.textContent='Delete shot';del.style.margin='15px 8px';del.onclick=async()=>{if(!confirm('Permanently delete this shot?'))return;const epoch=authEpoch;del.disabled=true;try{const {error}=await cloud.from('shots').delete().eq('id',s.id).eq('user_id',cloudUser.id);if(error)throw error;if(epoch!==authEpoch)return;shots=shots.filter(x=>x.id!==s.id);showHistory()}catch(e){if(epoch===authEpoch){del.disabled=false;alert('Could not delete shot. Try again.')}}};p.append(del)}
 }
 
 let hoverCard=null;
@@ -381,21 +381,16 @@ function setPhase(phase){
  $('brew').textContent=running?'■ Finish Brewing':'▶ Start Brew';
  $('brewstatus').textContent=phase==='before'?'Ready to pull a shot':phase==='brewing'?(running?'Shot in progress':'Completed extraction'):'Extraction complete · record your results';
 }
-function showStation(){stationView.hidden=false;historyView.hidden=true;$('workflowTabs').hidden=!hasFinished;$('backStation').hidden=true;$('openHistory').hidden=false;}
-function showHistory(){stationView.hidden=true;historyView.hidden=false;$('workflowTabs').hidden=true;$('backStation').hidden=false;$('openHistory').hidden=true;$('passport').hidden=true;document.querySelector('.history').hidden=false;renderHistory()}
+function showStation(){$('accountView').hidden=true;stationView.hidden=false;historyView.hidden=true;$('workflowTabs').hidden=!hasFinished;$('backStation').hidden=true;$('openHistory').hidden=false;}
+function showHistory(){$('accountView').hidden=true;stationView.hidden=true;historyView.hidden=false;$('workflowTabs').hidden=true;$('backStation').hidden=false;$('openHistory').hidden=true;$('passport').hidden=true;document.querySelector('.history').hidden=false;renderHistory()}
 $('openHistory').onclick=showHistory;
 $('backStation').onclick=showStation;
 function setNav(which){document.querySelectorAll('.side-pill').forEach(b=>{const active=b.id==='nav'+which;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
 $('navEntry').onclick=()=>{showStation();setNav('Entry')};
 $('navHistory').onclick=()=>{showHistory();setNav('History')};
-$('navSettings').onclick=()=>{openSettings();$('workflowTabs').hidden=true;setNav('Settings')};
-new MutationObserver(()=>{if(!$('settingsPanel').classList.contains('open')){$('workflowTabs').hidden=!hasFinished||!historyView.hidden;setNav(historyView.hidden?'Entry':'History')}}).observe($('settingsPanel'),{attributes:true,attributeFilter:['class']});
+$('navSettings').onclick=showAccount;
 $('openHistory').addEventListener('click',()=>setNav('History'));
 $('backStation').addEventListener('click',()=>setNav('Entry'));
-$('closeSettings').addEventListener('click',()=>setNav(historyView.hidden?'Entry':'History'));
-$('cancelSettings').addEventListener('click',()=>setNav(historyView.hidden?'Entry':'History'));
-$('saveSettings').addEventListener('click',()=>setNav(historyView.hidden?'Entry':'History'));
-
 document.querySelectorAll('#workflowTabs button').forEach(b=>b.onclick=()=>{if(!running&&hasFinished)setPhase(b.dataset.phase)});
 // Keep the timer as the only live extraction metric. Recorded measurements belong to After.
 $('pressure').value='50';updatePressure();setPhase('before');
@@ -405,14 +400,14 @@ document.querySelectorAll('.side-pill').forEach(pill=>{
 });
 
 const guestSettings={...savedSettings};
-function toRow(s,owner){return {user_id:owner,shot_type:s.shotType,coffee_id:s.coffeeId,beans:s.beans.trim(),roast_date:s.roast||null,dose_g:s.dose,grind:s.grind,yield_g:s.yield,extraction_seconds:s.time,pressure_position:s.pressure,taste:s.taste,rating:s.rating,notes:s.notes,recommendations:{...dialAdvice(s,shots.find(x=>sameRecipe(x,s))),direction:s.direction},created_at:s.date}}
-function fromRow(r){return {id:r.id,shotType:r.shot_type,coffeeId:r.coffee_id,beans:r.beans,roast:r.roast_date||'',dose:Number(r.dose_g),grind:r.grind,yield:Number(r.yield_g),time:Number(r.extraction_seconds),pressure:r.pressure_position,pressureBar:r.pressure_position==null?null:Math.round(Number(r.pressure_position)*1.5)/10,taste:r.taste||'Balanced',rating:Number(r.rating||0),notes:r.notes||'',date:r.created_at,direction:r.recommendations?.direction||'lower',advice:r.recommendations?.title?r.recommendations:null}}
+function toRow(s,owner){return {equipment_snapshot:s.equipment||[],grind_text:s.grindText||null,user_id:owner,shot_type:s.shotType,coffee_id:s.coffeeId,beans:s.beans.trim(),roast_date:s.roast||null,dose_g:s.dose,grind:s.grind,yield_g:s.yield,extraction_seconds:s.time,pressure_position:s.pressure,taste:s.taste,rating:s.rating,notes:s.notes,recommendations:{...dialAdvice(s,shots.find(x=>sameRecipe(x,s))),direction:s.direction},created_at:s.date}}
+function fromRow(r){return {equipment:r.equipment_snapshot||[],grindText:r.grind_text,id:r.id,shotType:r.shot_type,coffeeId:r.coffee_id,beans:r.beans,roast:r.roast_date||'',dose:Number(r.dose_g),grind:r.grind,yield:Number(r.yield_g),time:Number(r.extraction_seconds),pressure:r.pressure_position,pressureBar:r.pressure_position==null?null:Math.round(Number(r.pressure_position)*1.5)/10,taste:r.taste||'Balanced',rating:Number(r.rating||0),notes:r.notes||'',date:r.created_at,direction:r.recommendations?.direction||'lower',advice:r.recommendations?.title?r.recommendations:null}}
 function queuePreferences(){const owner=cloudUser.id,epoch=authEpoch,values={user_id:owner,machine_color:savedSettings.machine,theme:savedSettings.theme,glass_intensity:Math.round(savedSettings.glass)};prefQueue=prefQueue.catch(()=>{}).then(async()=>{if(epoch!==authEpoch)return;const {error}=await cloud.from('user_preferences').upsert(values);if(epoch===authEpoch)$('cloudStatus').textContent=error?'Appearance sync failed. Apply settings again to retry.':'Appearance synced.'}).catch(()=>{if(epoch===authEpoch)$('cloudStatus').textContent='Appearance sync failed.'})}
 function applySaved(){pending={...savedSettings};setMachine(savedSettings.machine);applyTheme(savedSettings.theme);glassVars(savedSettings.glass,root);syncSettings()}
-function clearPrivate(){setMainCoffee("","");setRoastDate("");setShotType("double");$("coffeeDialog").close();$("roasterName").value="";$("coffeeName").value="";clearInterval(tick);clearTimeout(flowDelay);running=false;releaseBrewWakeLock();stopped=false;manual=false;hasFinished=false;window.brewInputs=null;shots=[];for(const id of ['beans','roast','dose','yield','time','notes'])$(id).value='';$('grind').value='5';$('direction').value='lower';$('pressure').value='50';taste='Balanced';setRating(0);Array.from($('taste').children).forEach(b=>b.classList.toggle('selected',b.dataset.v===taste));$('passport').replaceChildren();$('passport').hidden=true;document.querySelector('.history').hidden=false;setPhase('before');updateDial();updatePressure();renderHistory()}
-async function useSession(session){const next=session?.user||null;if(cloudReady&&next?.id===cloudUser?.id)return;const epoch=++authEpoch;cloudReady=false;update();if(cloudUser||next)clearPrivate();cloudUser=next;$('googleLogin').hidden=!!next;$('logout').hidden=!next;$('logout').disabled=true;$('googleLogin').disabled=true;$('accountState').textContent=next?'Signed in as '+(next.email||'Google account'):'Guest mode';$('storageMode').textContent=next?'Private cloud journal':'Guest session · history clears on refresh';$('cloudStatus').textContent=next?'Loading your journal…':'';
-try{if(next){savedSettings={machine:'chrome',theme:'light',glass:50};applySaved();const meta=next.user_metadata||{};const [history,prefs,profile]=await Promise.all([cloud.from('shots').select('*').eq('user_id',next.id).order('created_at',{ascending:false}),cloud.from('user_preferences').select('*').eq('user_id',next.id).maybeSingle(),cloud.from('profiles').upsert({user_id:next.id,display_name:meta.full_name||meta.name||null,avatar_url:meta.avatar_url||null})]);if(epoch!==authEpoch)return;if(history.error||prefs.error||profile.error)throw Error('Cloud load failed');shots=history.data.map(fromRow);if(prefs.data){savedSettings={machine:prefs.data.machine_color,theme:prefs.data.theme,glass:prefs.data.glass_intensity};applySaved()}$('cloudStatus').textContent='Your journal is synced.'}else{try{savedSettings=JSON.parse(localStorage.getItem('crema-settings'))||guestSettings}catch(e){savedSettings={...guestSettings}}applySaved()}cloudReady=true;renderHistory();update()}catch(e){if(epoch===authEpoch){$('cloudStatus').textContent='Could not load your account. Refresh to retry; cloud saves are disabled.';cloudReady=false}}finally{if(epoch===authEpoch){$('logout').disabled=false;$('googleLogin').disabled=!cloud;update()}}}
-async function initCloud(){if(!window.supabase){cloudReady=true;$('accountState').textContent='Guest mode';$('cloudStatus').textContent='Cloud library unavailable. Guest brewing still works.';update();return}cloud=window.supabase.createClient('https://auacgxxrbnoitiovkclo.supabase.co','sb_publishable_mxPGJcGSJ3aGKIPZyDWCxg_ENjeaF-T');$('googleLogin').onclick=async()=>{if(authBusy)return;if((shots.length||running||stopped)&&!confirm('Signing in clears this guest session, including unsaved shots. Continue?'))return;authBusy=true;$('googleLogin').disabled=true;try{const {error}=await cloud.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://cremajournal.netlify.app/'}});if(error)throw error}catch(e){$('cloudStatus').textContent='Google sign-in failed. Try again.';authBusy=false;$('googleLogin').disabled=false}};$('logout').onclick=async()=>{if(saving||authBusy)return;if((running||stopped)&&!confirm('Sign out and discard the current unfinished shot?'))return;authBusy=true;$('logout').disabled=true;try{await prefQueue;const {error}=await cloud.auth.signOut();if(error)throw error}catch(e){$('cloudStatus').textContent='Sign-out failed. Try again.';$('logout').disabled=false}finally{authBusy=false}};cloud.auth.onAuthStateChange((event,session)=>{setTimeout(()=>useSession(session),0)});}
+function clearPrivate(){shots=[];for(const id of ['eqBrand','eqModel','eqNick'])$(id).value='';$('eqPrimary').checked=false;for(const id of ['equipmentStatus','profileStatus','eqNotice'])$(id).textContent='';owned=[];profileData={};$("equipmentDialog").close();$("profileEdit").hidden=true;$("displayName").value="";$("username").value="";$("bio").value="";$("freeGrind").value="";$("pressureKnown").checked=false;renderAccount();refreshEquipment();setMainCoffee("","");setRoastDate("");setShotType("double");$("coffeeDialog").close();$("roasterName").value="";$("coffeeName").value="";clearInterval(tick);clearTimeout(flowDelay);running=false;releaseBrewWakeLock();stopped=false;manual=false;hasFinished=false;window.brewInputs=null;shots=[];for(const id of ['beans','roast','dose','yield','time','notes'])$(id).value='';$('grind').value='5';$('direction').value='lower';$('pressure').value='50';taste='Balanced';setRating(0);Array.from($('taste').children).forEach(b=>b.classList.toggle('selected',b.dataset.v===taste));$('passport').replaceChildren();$('passport').hidden=true;document.querySelector('.history').hidden=false;setPhase('before');updateDial();updatePressure();renderHistory()}
+async function useSession(session){const next=session?.user||null;if(cloudReady&&next?.id===cloudUser?.id)return;const epoch=++authEpoch;cloudReady=false;saving=false;update();if(cloudUser||next)clearPrivate();cloudUser=next;authBusy=false;renderAccount();$('googleLogin').hidden=!!next;$('logout').hidden=!next;$('logout').disabled=true;$('googleLogin').disabled=true;$('accountState').textContent=next?'Signed in as '+(next.email||'Google account'):'Guest mode';$('storageMode').textContent=next?'Private cloud journal':'Guest session · history clears on refresh';$('cloudStatus').textContent=next?'Loading your journal…':'';
+try{if(next){savedSettings={machine:'chrome',theme:'light',glass:50};applySaved();const meta=next.user_metadata||{};const [history,prefs,profile]=await Promise.all([cloud.from('shots').select('*').eq('user_id',next.id).order('created_at',{ascending:false}),cloud.from('user_preferences').select('*').eq('user_id',next.id).maybeSingle(),cloud.from('profiles').upsert({user_id:next.id,display_name:meta.full_name||meta.name||null,avatar_url:meta.avatar_url||null},{onConflict:'user_id',ignoreDuplicates:true})]);if(epoch!==authEpoch)return;if(history.error||prefs.error||profile.error)throw Error('Cloud load failed');shots=history.data.map(fromRow);if(prefs.data){savedSettings={machine:prefs.data.machine_color,theme:prefs.data.theme,glass:prefs.data.glass_intensity};applySaved()}$('cloudStatus').textContent='Your journal is synced.'}else{try{savedSettings=JSON.parse(localStorage.getItem('crema-settings'))||guestSettings}catch(e){savedSettings={...guestSettings}}applySaved()}cloudReady=true;renderAccount();renderHistory();update();loadAccount()}catch(e){if(epoch===authEpoch){$('cloudStatus').textContent='Could not load your account. Refresh to retry; cloud saves are disabled.';cloudReady=false}}finally{if(epoch===authEpoch){$('logout').disabled=false;$('googleLogin').disabled=!cloud;update()}}}
+async function initCloud(){if(location.hostname!=='cremajournal.netlify.app'||!window.supabase){$('googleLogin').disabled=true;cloudReady=true;$('accountState').textContent='Guest mode';$('cloudStatus').textContent='Guest session only. Sign in on the live site when available.';update();return}cloud=window.supabase.createClient('https://auacgxxrbnoitiovkclo.supabase.co','sb_publishable_mxPGJcGSJ3aGKIPZyDWCxg_ENjeaF-T');$('googleLogin').onclick=async()=>{if(authBusy)return;if((shots.length||running||stopped)&&!confirm('Signing in clears this guest session, including unsaved shots. Continue?'))return;authBusy=true;$('googleLogin').disabled=true;try{const {error}=await cloud.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://cremajournal.netlify.app/'}});if(error)throw error}catch(e){$('cloudStatus').textContent='Google sign-in failed. Try again.';authBusy=false;$('googleLogin').disabled=false}};$('logout').onclick=async()=>{if(saving||authBusy)return;if((running||stopped)&&!confirm('Sign out and discard the current unfinished shot?'))return;authBusy=true;$('logout').disabled=true;try{await prefQueue;const {error}=await cloud.auth.signOut();if(error)throw error}catch(e){$('cloudStatus').textContent='Sign-out failed. Try again.';$('logout').disabled=false}finally{authBusy=false}};cloud.auth.onAuthStateChange((event,session)=>{setTimeout(()=>useSession(session),0)});}
 let shotType='double',catalog=[],roasters=[];
 function setShotType(v){shotType=v; $('singleShot').setAttribute('aria-pressed',String(v==='single'));$('doubleShot').setAttribute('aria-pressed',String(v==='double'));$('dose').placeholder=v==='single'?'9':'18';}
 $('singleShot').onclick=()=>{setShotType('single');update()};$('doubleShot').onclick=()=>{setShotType('double');update()};setShotType('double');
@@ -435,6 +430,153 @@ $('mainRoaster').onfocus=()=>{mainMatches('mainRoasterMatches',roasters.filter(x
 $('mainRoast').onfocus=mainRoasts;$('mainRoast').oninput=()=>{$('beans').value='';mainRoasts();update()};
 document.addEventListener('click',e=>{if(!$('coffeePicker').contains(e.target)){$('mainRoasterMatches').replaceChildren();$('mainRoastMatches').replaceChildren()}});
 
+
+const verifiedModels = [
+  {
+    "environment": "Home",
+    "type": "Machine",
+    "brand": "La Marzocco",
+    "model": "Linea Mini",
+    "source": "https://home.lamarzoccousa.com/product/linea-mini/?attribute_pa_option=gray"
+  },
+  {
+    "environment": "Commercial",
+    "type": "Machine",
+    "brand": "La Marzocco",
+    "model": "Linea Classic S",
+    "source": "https://www.lamarzocco.com/mktcenter/hello-linea-classic-s/"
+  },
+  {
+    "environment": "Home",
+    "type": "Grinder",
+    "brand": "Baratza",
+    "model": "Encore ESP",
+    "mode": "stepped",
+    "source": "https://www.baratza.com/en-us/product/encore-esptm-zcg495"
+  },
+  {
+    "environment": "Home",
+    "type": "Grinder",
+    "brand": "Eureka",
+    "model": "Mignon Specialità",
+    "mode": "stepless",
+    "source": "https://www.eureka.co.it/en/products/eureka%2B1920/mignon%2Bgrinders/1/20/"
+  },
+  {
+    "environment": "Commercial",
+    "type": "Grinder",
+    "brand": "Mahlkönig",
+    "model": "E65W GbS",
+    "mode": "digital",
+    "source": "https://www.mahlkoenig.com/en-de/collections/grinders/products/e65w-grind-by-sync"
+  },
+  {
+    "environment": "Commercial",
+    "type": "Grinder",
+    "brand": "Mahlkönig",
+    "model": "E65S",
+    "source": "https://www.mahlkoenig.com/en-de/products/e65s"
+  },
+  {
+    "environment": "Home",
+    "type": "Accessory",
+    "brand": "Weber Workshops",
+    "model": "Blind Shaker",
+    "source": "https://weberworkshops.com/products/blind-shaker?variant=31649277804597"
+  },
+  {
+    "environment": "Commercial",
+    "type": "Accessory",
+    "brand": "PUQ",
+    "model": "Press Pro Stand-Alone",
+    "source": "https://puq.coffee/products/puqpress-pro-stand-alone-alone-automatic-tamper"
+  }
+];
+function grindMode(equipment){
+  const g=(equipment||[]).find(e=>e.type==='Grinder');
+  if(!g)return 'custom';
+  return verifiedModels.find(m=>m.type===g.type&&norm(m.brand)===norm(g.brand)&&norm(m.model)===norm(g.model))?.mode||'custom';
+}
+function grindChange(s,direction){
+  const mode=grindMode(s.equipment);
+  const hint={
+    stepped:'Try one adjacent setting '+direction+' if available.',
+    stepless:'Turn the dial slightly '+direction+' and record the mark.',
+    digital:'Use a small burr-distance adjustment for a '+direction+' grind. Record the display value.',
+    custom:'If adjustable, try a slightly '+direction+' grind following your grinder’s instructions.'
+  };
+  return 'Keep dose and yield steady. '+hint[mode];
+}
+function updateGrindHint(){
+  const mode=grindMode(shotExtras().equipment);
+  $('freeGrind').placeholder={stepped:'Setting number',stepless:'Dial mark, e.g. 2.4',digital:'Display value and units',custom:'Your setting, clicks or notes'}[mode];
+}
+function restoreEquipment(s){
+  const matches=e=>(s.equipment||[]).some(x=>x.type===e.type&&x.brand===e.brand&&x.model===e.model&&x.environment===e.environment);
+  for(const [id,type] of [['shotMachine','Machine'],['shotGrinder','Grinder']])$(id).value=owned.find(e=>e.type===type&&matches(e))?.id||'';
+  for(const el of $('shotTools').querySelectorAll('input'))el.checked=owned.some(e=>e.id===el.value&&matches(e));
+  updateGrindHint();
+}
+function avatar(){
+  const box=$('profileAvatar');
+  const initial=($('profileTitle').textContent.trim()[0]||'◎').toUpperCase();
+  box.textContent=initial;
+  try{
+    const u=new URL(profileData.avatar_url);
+    if(u.protocol!=='https:'||!/^lh[0-9]+\.googleusercontent\.com$/.test(u.hostname))return;
+    const img=new Image(72,72);
+    img.alt='';img.style.borderRadius='50%';img.referrerPolicy='no-referrer';
+    img.onerror=()=>{if(img.parentNode===box)box.textContent=initial};
+    img.src=u.href;box.replaceChildren(img);
+  }catch{}
+}
+let owned=[],profileData={},equipmentCatalog=[...verifiedModels];
+function equipmentKey(s){return (s.equipment||[]).filter(e=>e.type!=='Accessory').map(e=>e.brand+' '+e.model).sort().join('|')}
+function shotExtras(){let ids=[$('shotMachine').value,$('shotGrinder').value,...Array.from($('shotTools').querySelectorAll('input:checked')).map(x=>x.value)];return {equipment:owned.filter(e=>ids.includes(e.id)).map(({brand,model,type,environment})=>({brand,model,type,environment})),grindText:window.brewInputs?.grindText??$('freeGrind').value.trim(),grind:null}}
+function showAccount(){stationView.hidden=true;historyView.hidden=true;$('accountView').hidden=false;$('workflowTabs').hidden=true;$('backStation').hidden=true;$('openHistory').hidden=true;setNav('Settings');renderAccount();loadAccount()}
+$('accountGear').onclick=$('accountAuth').onclick=openSettings;$('myHistory').onclick=()=>{showHistory();setNav('History')};
+function renderAccount(){ $('profileTitle').textContent=profileData.display_name|| (cloudUser?'Coffee enthusiast':'Guest');avatar();$('profileHandle').textContent=profileData.username?'@'+profileData.username:'';$('profileBio').textContent=profileData.bio||'';$('profileStats').textContent=`${shots.length} shots · ${new Set(shots.map(s=>s.beans)).size} coffees · ${owned.length} devices`;$('editProfile').disabled=!cloudUser||!cloudReady;const list=$('ownedList');list.replaceChildren();for(const e of owned){const row=document.createElement('div');const title=document.createElement('strong');title.textContent=e.brand+' '+e.model;const detail=document.createElement('p');detail.textContent=[e.type,e.environment,e.nickname,e.is_primary?'Primary':''].filter(Boolean).join(' · ');const del=document.createElement('button');del.textContent='Remove';del.onclick=async()=>{const epoch=authEpoch;if(cloudUser){const {error}=await cloud.from('user_equipment').delete().eq('id',e.id).eq('user_id',cloudUser.id);if(epoch!==authEpoch)return;if(error){$('equipmentStatus').textContent=error.message;return}}owned=owned.filter(x=>x.id!==e.id);renderAccount();refreshEquipment()};row.append(title,detail,del);list.append(row)}if(!owned.length)list.textContent='Add your espresso equipment to get started.'}
+async function loadAccount(){if(!cloud||!cloudUser||!cloudReady)return;const epoch=authEpoch;const [p,e]=await Promise.all([cloud.from('profiles').select('*').eq('user_id',cloudUser.id).maybeSingle(),cloud.from('user_equipment').select('*').eq('user_id',cloudUser.id)]);if(epoch!==authEpoch)return;if(p.error||e.error){$('equipmentStatus').textContent='Account equipment could not load. Check migration and connection.';return}profileData=p.data||{};owned=e.data||[];renderAccount();refreshEquipment()}
+$('editProfile').onclick=()=>{$('profileEdit').hidden=false;for(const [id,key] of [['displayName','display_name'],['username','username'],['bio','bio']])$(id).value=profileData[key]||''};$('saveProfile').onclick=async()=>{if(!cloudUser||!cloudReady)return;const epoch=authEpoch;const username=$('username').value.trim().toLowerCase();if(username&&!/^[a-z0-9_]{3,30}$/.test(username)){$('profileStatus').textContent='Use 3–30 letters, numbers or underscores.';return}const {error}=await cloud.from('profiles').update({display_name:$('displayName').value.trim(),username:username||null,bio:$('bio').value.trim()}).eq('user_id',cloudUser.id);if(epoch!==authEpoch)return;$('profileStatus').textContent=error?error.message:'Profile saved';if(!error){$('profileEdit').hidden=true;loadAccount()}};
+function refreshEquipment(){for(const [id,type] of [['shotMachine','Machine'],['shotGrinder','Grinder']]){const el=$(id),prev=el.value;el.replaceChildren(new Option('Not specified',''));for(const e of owned.filter(e=>e.type===type))el.add(new Option(e.brand+' '+e.model,e.id));el.value=owned.some(e=>e.id===prev)?prev:owned.find(e=>e.type===type&&e.is_primary)?.id||''}updateGrindHint();const t=$('shotTools');const selected=new Set([...t.querySelectorAll('input:checked')].map(el=>el.value));t.replaceChildren();for(const e of owned.filter(e=>e.type==='Accessory')){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=e.id;c.checked=selected.has(e.id);c.onchange=update;l.append(c,document.createTextNode(' '+e.brand+' '+e.model));t.append(l)}}
+
+const brandField=$('eqBrand'), modelField=$('eqModel');
+const searchKey=value=>norm(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function eqSuggestions(){
+  const rows=equipmentCatalog.filter(e=>e.environment===$('eqEnv').value&&e.type===$('eqType').value);
+  const brand=searchKey(brandField.value);
+  modelField.disabled=!brand;
+  modelField.placeholder=brand?'Search or enter model':'Choose a brand first';
+  function suggest(id,values,filter,select){
+    const matches=[...new Set(values)].filter(v=>searchKey(v).includes(filter))
+      .sort((a,b)=>a.localeCompare(b)).map(name=>({name}));
+    mainMatches(id,matches,({name})=>select(name));
+  }
+  suggest('eqBrands',rows.map(e=>e.brand),brand,name=>{
+    brandField.value=name;
+    modelField.value='';
+    eqSuggestions();
+    modelField.focus();
+  });
+  const selected=rows.filter(e=>searchKey(e.brand)===brand);
+  suggest('eqModels',selected.map(e=>e.model),searchKey(modelField.value),name=>{
+    modelField.value=name;
+    $('eqModels').replaceChildren();
+    $('eqNick').focus();
+  });
+  if(rows.some(e=>searchKey(e.brand)===brand)&&document.activeElement!==brandField)$('eqBrands').replaceChildren();
+}
+for(const id of ['eqEnv','eqType'])$(id).onchange=()=>{
+  brandField.value=modelField.value='';
+  eqSuggestions();
+};
+brandField.oninput=()=>{modelField.value='';eqSuggestions()};
+brandField.onfocus=eqSuggestions;
+modelField.onfocus=modelField.oninput=eqSuggestions;
+$('shotGrinder').addEventListener('change',updateGrindHint);$('addEquipment').onclick=async()=>{for(const id of ['eqBrand','eqModel','eqNick'])$(id).value='';$('eqPrimary').checked=false;eqSuggestions();$('eqNotice').textContent='Choose a catalog model or enter your own equipment.';$('equipmentDialog').showModal();if(cloud){const {data,error}=await cloud.from('equipment_catalog').select('*');if(!error)equipmentCatalog=[...verifiedModels,...(data||[]).filter(x=>!verifiedModels.some(m=>['environment','type','brand','model'].every(k=>x[k]===m[k])))];else $('eqNotice').textContent='Catalog unavailable; enter equipment manually.'}eqSuggestions()};$('eqCancel').onclick=()=>$('equipmentDialog').close();$('eqSave').onclick=async()=>{let brand=brandField.value.trim(),model=modelField.value.trim();
+const match=equipmentCatalog.find(e=>e.environment===$('eqEnv').value&&e.type===$('eqType').value&&searchKey(e.brand)===searchKey(brand)&&searchKey(e.model)===searchKey(model));
+if(match){brand=match.brand;model=match.model}
+if(!brand||!model){$('eqNotice').textContent='Enter both manufacturer and model.';return;}const epoch=authEpoch;let e={id:crypto.randomUUID(),brand,model,type:$('eqType').value,environment:$('eqEnv').value,nickname:$('eqNick').value.trim(),is_primary:$('eqPrimary').checked};if(cloudUser){if(!cloudReady)return;if(e.is_primary&&owned.some(x=>x.type===e.type&&x.is_primary)){$('eqNotice').textContent='A primary device already exists for this type. Uncheck Primary to add this device.';return}const {error}=await cloud.from('user_equipment').insert({...e,user_id:cloudUser.id});if(epoch!==authEpoch)return;if(error){$('eqNotice').textContent=error.message;return}await loadAccount()}else{if(e.is_primary)owned.forEach(x=>{if(x.type===e.type)x.is_primary=false});owned.push(e)}if(epoch!==authEpoch)return;$('equipmentDialog').close();renderAccount();refreshEquipment()};for(const id of ['shotMachine','shotGrinder','pressureKnown','freeGrind'])$(id).addEventListener('change',update);$('legacyGrind').hidden=true;$('legacyGrind').nextElementSibling?.removeAttribute('hidden');refreshEquipment();
 initCloud().then(()=>loadCatalog()).catch(()=>{cloudReady=true;$('accountState').textContent='Guest mode';$('cloudStatus').textContent='Cloud initialization failed.';update()});
 </script>
 </body>
