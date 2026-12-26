@@ -1,0 +1,1 @@
+const http=require('node:http'),fs=require('node:fs');http.createServer((req,res)=>{if(req.url!=='/'){res.writeHead(404);return res.end()}res.setHeader('Content-Type','text/html; charset=utf-8');res.end(fs.readFileSync('index.html'))}).listen(4173,'127.0.0.1');
