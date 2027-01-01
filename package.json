@@ -5,7 +5,7 @@
   },
   "private": true,
   "scripts": {
-    "test": "node --test tests/logic.mjs tests/database.mjs && playwright test",
+    "test": "node build.mjs && node --test tests/logic.mjs tests/database.mjs && playwright test",
     "build": "node build.mjs",
     "serve": "node tests/server.cjs"
   }
